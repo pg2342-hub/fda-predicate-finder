@@ -20,8 +20,9 @@ D = fda.DATA
 
 def main():
     D.mkdir(exist_ok=True)
-    found = fda.query(f"decision_date:[20260101 TO 20261130] AND product_code:({'+'.join(CODES)})",
+    found = fda.query(f"decision_date:[20260101 TO 20261130] AND product_code:({' OR '.join(CODES)})",
                       max_rows=3000)
+    print("raw 2026 rows:", len(found), Counter(r["statement_or_summary"] for r in found))
     found = [r for r in found if r["statement_or_summary"].lower().startswith("summ") and r["k_number"].startswith("K")]
     print("2026 software 510(k)s with summaries:", len(found), Counter(r["product_code"] for r in found))
     found.sort(key=lambda r: r["decision_date"])
