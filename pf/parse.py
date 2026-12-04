@@ -102,32 +102,77 @@ def identity_strings(pages: list[str], own: str, predicates: list[str], records:
 def strip_tokens(names: list[str], subject_name: str, subject_applicant: str, generic: set[str]) -> set[str]:
     """Distinctive words in the predicates' names and makers. Words that are generic across the corpus,
     or that belong to the new device's own name or sponsor, stay."""
-    own = {t.lower() for t in _tokens(subject_name + " " + subject_applicant)}
+    own_text = subject_name + " " + subject_applicant
+    own = {t.lower() for t in _tokens(own_text)} | {t.lower() for t in re.findall(r"[A-Za-z0-9]{3,}", own_text)}
     out = set()
     for n in names:
         for t in _tokens(n):
             tl = t.lower()
-            if tl in GENERIC or tl in generic or tl in own or tl.isdigit():
+            parts = [x for x in re.split(r"[^a-z0-9]+", tl) if x]
+            if tl in GENERIC or tl in generic or tl in own or tl.isdigit() or (parts and all(x in own for x in parts)):
                 continue
             out.add(t)
     return out
 
 
-def subject_input(pages: list[str], strip: set[str] | None = None, limit: int = 6000) -> str:
-    """What a sponsor has before picking a predicate: the 510(k) summary's indications for use and device
-    description only. Lines that compare the device with another one are dropped, and every K-number and
-    every distinctive word of the predicates' names and makers is removed."""
+FORM_IFU = re.compile(r"(Indications for Use \(Describe\)|Please provide your Indications for Use below\.?\s*\??)", re.I)
+FORM_END = re.compile(r"(Type of Use|CONTINUE ON A SEPARATE PAGE|Prescription Use \(Part)", re.I)
+TABLE_ROW = re.compile(r"\b(\w+(?: \w+){0,3}) \1\b|\b(yes|no|same|n/a) (yes|no|same|n/a)\b", re.I)
+
+
+def form_ifu(pages: list[str]) -> str:
+    """The indications on FDA Form 3881, which states only the new device's own indications."""
     text = "\n".join(pages)
+    m = FORM_IFU.search(text)
+    if not m:
+        return ""
+    e = FORM_END.search(text, m.end())
+    return text[m.end():e.start() if e else m.end() + 2500].strip()
+
+
+def _cut(b: str, strip: set[str] | None) -> str:
+    keep = []
+    for ln in b.split("\n"):
+        # A comparison usually starts partway through a section (often as a side-by-side table), so
+        # the section ends at the first line that compares, names another device, or reads as a table row.
+        if COMPARE.search(ln) or KNUM_LOOSE.search(ln) or _names(ln, strip) or TABLE_ROW.search(ln):
+            break
+        if not BOILER.search(ln):
+            keep.append(ln)
+    return "\n".join(keep).strip()
+
+
+def subject_input(pages: list[str], strip: set[str] | None = None, limit: int = 6000) -> str:
+    """What a sponsor has before picking a predicate: the indications from FDA Form 3881 and the first
+    device description section of the 510(k) summary. Each part ends at the first line that compares
+    the device with another one or names another device, and extraction stops for good at the first
+    comparison or predicate section."""
+    text = "\n".join(pages)
+    parts = []
+    ifu = _cut(form_ifu(pages), strip)
+    if ifu:
+        parts.append("Indications for Use\n" + ifu)
     m = START.search(text, 1500) or START.search(text)
     body = text[m.start():] if m else "\n".join(pages[2:] or pages)
-    secs = [f"{h}\n{b.strip()}" for h, b in sections(body) if KEEP_FIRST.search(h) and not DROP.search(h)]
-    out = "\n\n".join(secs)
-    out = KNUM_LOOSE.sub("[K-number removed]", out)
-    lines = [ln for ln in out.split("\n") if not BOILER.search(ln) and not COMPARE.search(ln)]
-    out = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
-    for t in sorted(strip or (), key=len, reverse=True):
-        out = re.sub(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", "[name removed]", out, flags=re.I)
+    got = {"ind": bool(ifu), "desc": False}
+    for h, b in sections(body):
+        if DROP.search(h) or COMPARE.search(h):
+            if got["desc"] or (got["ind"] and len(parts) > 1):
+                break
+            continue
+        kind = "desc" if re.search(r"description", h, re.I) else "ind" if KEEP_FIRST.search(h) else None
+        if not kind or got[kind]:
+            continue
+        cut = _cut(b, strip)
+        if cut:
+            parts.append(f"{h}\n{cut}")
+            got[kind] = True
+    out = re.sub(r"\n{3,}", "\n\n", "\n\n".join(parts)).strip()
     return out[:limit]
+
+
+def _names(line: str, strip: set[str] | None) -> bool:
+    return any(re.search(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", line, re.I) for t in strip or ())
 
 
 def candidate_text(pages: list[str], limit: int = 9000) -> str:

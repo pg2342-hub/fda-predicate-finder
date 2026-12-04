@@ -17,6 +17,7 @@ from pf.fda import DATA  # noqa: E402
 from pf.llm import ClaudeLLM, ReplayLLM  # noqa: E402
 
 SHORTLIST = 12
+LEAK_TALK = re.compile(r"comparison table|predicate|\[name removed\]|new device's (own )?summary (names|cites|lists)", re.I)
 PAGE_TALK = re.compile(r"\s*\((?:[^()]*\bpages?\b[^()]*)\)|\s*[^.]*\b(?:page not shown|not shown in the excerpt)[^.]*\.", re.I)
 
 
@@ -124,7 +125,9 @@ def main(replay: bool):
                "table_quotes_ok": sum(o["table_quotes_ok"] for o in out),
                "table_quotes": sum(o["table_quotes"] for o in out),
                "rank_quotes_ok": sum(r["quote_ok"] for o in out for r in o["ranked"]),
-               "rank_quotes": sum(len(o["ranked"]) for o in out)}
+               "rank_quotes": sum(len(o["ranked"]) for o in out),
+               # reasons that lean on the new device's own comparison or predicate text would mean a leak
+               "reasons_citing_comparison": sum(bool(LEAK_TALK.search(r["why"])) for o in out for r in o["ranked"])}
     if True:  # cost and model come from the recorded calls, live or replayed
         calls = llm.calls
         summary["cost_usd"] = round(sum(v.get("cost_usd", 0) for v in calls.values()), 2)
