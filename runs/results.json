@@ -105,7 +105,7 @@
    "ranked": [
     {
      "k_number": "K232891",
-     "why": "maiLink's own summary names CARPL as its comparison device, and the indications text is nearly word-for-word identical (PACS/workflow software, same DICOM modalities, same mammography limits). Both also integrate FDA-cleared third-party AI models. The page number of this quote is not clear from the excerpt.",
+     "why": "maiLink's own summary names CARPL as its comparison device, and the indications text is nearly word-for-word identical (PACS/workflow software, same DICOM modalities, same mammography limits). Both also integrate FDA-cleared third-party AI models.",
      "same_intended_use": "yes",
      "same_technology": "yes",
      "quote": "CARPL, a web-based PACS and radiology workflow management device, used for viewing and assessing DICOM images Ex: DX, DR, CR, CT, MR, US, RF and 2D/3D mammography.",
@@ -118,7 +118,7 @@
     },
     {
      "k_number": "K222781",
-     "why": "Augmento is a web-based PACS and workflow solution that receives DICOM from many sources. Like maiLink, it displays third-party FDA-cleared AI output 'as-is', with the original image always available. The excerpt does not show mammography-specific indications.",
+     "why": "Augmento is a web-based PACS and workflow solution that receives DICOM from many sources. Like maiLink, it displays third-party FDA-cleared AI output 'as-is', with the original image always available.",
      "same_intended_use": "partly",
      "same_technology": "yes",
      "quote": "Augmento is a web based PACS and radiology workflow management solution.",
@@ -131,7 +131,7 @@
     },
     {
      "k_number": "K242838",
-     "why": "QuickRad is a web-based PACS for storing, transmitting, processing and viewing DICOM images, with optional integration of FDA-cleared third-party AI shown alongside the original images. Its indications text is cut off in the excerpt, so the match on intended use cannot be fully confirmed.",
+     "why": "QuickRad is a web-based PACS for storing, transmitting, processing and viewing DICOM images, with optional integration of FDA-cleared third-party AI shown alongside the original images.",
      "same_intended_use": "partly",
      "same_technology": "yes",
      "quote": "QuickRad offers optional integration with FDA-cleared third-party AI models, allowing radiologists to review AI-generated results directly within the platform.",
@@ -157,7 +157,7 @@
     },
     {
      "k_number": "K223660",
-     "why": "SaintView's indications for image receipt, storage and display across networks, and its mammography limits, closely match maiLink's wording. The excerpt does not describe any AI integration.",
+     "why": "SaintView's indications for image receipt, storage and display across networks, and its mammography limits, closely match maiLink's wording.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "Only preprocessed DICOM for presentation images can be interpreted for primary image diagnosis in mammography.",
@@ -674,7 +674,7 @@
    "ranked": [
     {
      "k_number": "K242437",
-     "why": "Closest intended-use match: a concurrent CADe aid for licensed dentists that names periapical radiolucencies (PARL) and covers adults with permanent dentition aged 22 and older, the same population as the new device. It differs in imaging modality: it works on bitewing and periapical radiographs, while the new device works on CBCT (likely page 3 of its summary).",
+     "why": "Closest intended-use match: a concurrent CADe aid for licensed dentists that names periapical radiolucencies (PARL) and covers adults with permanent dentition aged 22 and older, the same population as the new device. It differs in imaging modality: it works on bitewing and periapical radiographs, while the new device works on CBCT.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "It is intended to aid in the detection and segmentation of suspected dental findings which include: caries, periapical radiolucencies (PARL), restorations, and dental anatomy.",
@@ -687,7 +687,7 @@
     },
     {
      "k_number": "K230144",
-     "why": "A CADe device for dentists that detects periapical radiolucency in adults 22 and older with permanent dentition, and its comparison table lists the platform as cloud-based, like the new device. It reads 2D intraoral and extraoral radiographs rather than CBCT, and it also covers caries and bone-level measurements. Page not shown in the excerpt.",
+     "why": "A CADe device for dentists that detects periapical radiolucency in adults 22 and older with permanent dentition, and its comparison table lists the platform as cloud-based, like the new device. It reads 2D intraoral and extraoral radiographs rather than CBCT, and it also covers caries and bone-level measurements.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "assist dentists and dental specialists in detecting and highlighting regions of interest (ROIs) within the teeth area, which include caries and periapical radiolucency.",
@@ -700,7 +700,7 @@
     },
     {
      "k_number": "K232384",
-     "why": "A cloud-based AI CADe that, like the new device, is accessed through the practitioner's dental image viewer; the description wording is nearly the same as the new device's. The excerpt does not show whether PARL is among its findings, and it covers 2D bitewing, periapical and panoramic images and patients aged 3 and older (description likely on page 3 of 15).",
+     "why": "A cloud-based AI CADe that, like the new device, is accessed through the practitioner's dental image viewer; the description wording is nearly the same as the new device's.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "VDA is accessed by the dental practitioner through their dental image viewer.",
@@ -713,7 +713,7 @@
     },
     {
      "k_number": "K213795",
-     "why": "A cloud-based concurrent-review CADe for licensed dentists in adults aged 22 or older, accessed through the dental viewer, which matches the new device's architecture and population. It detects only caries on bitewing radiographs, not PARL on CBCT. Page not shown in the excerpt.",
+     "why": "A cloud-based concurrent-review CADe for licensed dentists in adults aged 22 or older, accessed through the dental viewer, which matches the new device's architecture and population. It detects only caries on bitewing radiographs, not PARL on CBCT.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "Videa Caries Assist is indicated for use by board licensed dentists for the concurrent review of bitewing (BW) radiographs acquired from adult patients aged 22 years or older.",
@@ -726,7 +726,7 @@
     },
     {
      "k_number": "K222746",
-     "why": "A concurrent-read CADe whose disclaimer that it is not a replacement for a complete dentist's review closely matches the new device's wording. It is limited to caries on bitewing and periapical radiographs in patients aged 12 and older, so it is a weaker match on target finding, modality and age. Page not shown in the excerpt.",
+     "why": "A concurrent-read CADe whose disclaimer that it is not a replacement for a complete dentist's review closely matches the new device's wording. It is limited to caries on bitewing and periapical radiographs in patients aged 12 and older, so it is a weaker match on target finding, modality and age.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "Overjet Caries Assist (OCA) is a radiological, automated, concurrent-read, computer-assisted detection (CADe) software intended to aid in the detection and segmentation of caries on bitewing and periapical radiographs.",
@@ -963,7 +963,7 @@
    "ranked": [
     {
      "k_number": "K211312",
-     "why": "GE Healthcare's own earlier viewer. Its intended use is almost word-for-word the new device's ('displays... medical image data and associated clinical reports to aid in diagnosis for healthcare professionals'), and the new summary lists a GE Healthcare device 'UV' as its first comparison device, which likely refers to it. It also offers MPR, MIP, 3D and measurement tools, but the excerpt says nothing about cloud, AI or hanging-protocol features.",
+     "why": "GE Healthcare's own earlier viewer. Its intended use is almost word-for-word the new device's ('displays... medical image data and associated clinical reports to aid in diagnosis for healthcare professionals'), and the new summary lists a GE Healthcare device 'UV' as its first comparison device, which likely refers to it.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "Universal Viewer is a software application that displays medical image data and associated clinical reports to aid in diagnosis for healthcare professionals.",
@@ -989,7 +989,7 @@
     },
     {
      "k_number": "K242362",
-     "why": "A web-based diagnostic DICOM viewer with mammography tools, MPR/MIP, customizable layouts and hanging protocols, which overlaps with several of View's features. It is from a different sponsor, and its intended-use text is not included in the excerpt.",
+     "why": "A web-based diagnostic DICOM viewer with mammography tools, MPR/MIP, customizable layouts and hanging protocols, which overlaps with several of View's features.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "Customizable layouts and hanging protocols for various study types",
@@ -1260,7 +1260,7 @@
    "ranked": [
     {
      "k_number": "K233226",
-     "why": "The new device's comparison table names FlexView Diagnostic (Radical Imaging LLC) as the comparison device and marks most features 'Same', including the same intended use and limitations, so it is most likely the primary predicate. Both are web-based DICOM viewers. The new device's own table says the 'Principal architectural difference' is that it ingests via cloud storage rather than PACS; the FlexView excerpt also mentions cloud storage as a source. Page number for the quote is not clearly stated in the excerpt.",
+     "why": "The new device's comparison table names FlexView Diagnostic (Radical Imaging LLC) as the comparison device and marks most features 'Same', including the same intended use and limitations, so it is most likely the primary predicate. Both are web-based DICOM viewers.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "FlexView Diagnostic is a stand-alone Web-based DICOM medical image viewer",
@@ -1273,7 +1273,7 @@
     },
     {
      "k_number": "K222470",
-     "why": "This is the sponsor's own earlier device, with the same indications structure: diagnostic and analysis tool, not for mammography diagnosis, not for diagnostic use on mobile. The new summary says it is 'Cited solely for technical lineage', so it is likely a reference device rather than the primary predicate. Page number is not given in the excerpt.",
+     "why": "This is the sponsor's own earlier device, with the same indications structure: diagnostic and analysis tool, not for mammography diagnosis, not for diagnostic use on mobile. The new summary says it is 'Cited solely for technical lineage', so it is likely a reference device rather than the primary predicate.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "3Dicom MD is not intended for diagnostic use on mobile devices.",
@@ -1286,7 +1286,7 @@
     },
     {
      "k_number": "K223048",
-     "why": "Its indications closely match the new device's intended use: a diagnostic and analysis tool for hospitals, imaging centers, radiologists and reading practices, excluding mammography and mobile diagnostic use. It is a web-based server DICOM viewer, but its excerpt describes connecting to PACS rather than cloud-storage ingest. The excerpt marks the comparison table as 'Page 4 of 5'; the page for the quoted sentence is not confirmed.",
+     "why": "Its indications closely match the new device's intended use: a diagnostic and analysis tool for hospitals, imaging centers, radiologists and reading practices, excluding mammography and mobile diagnostic use.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "is not intended for diagnostic use on mobile devices.",
@@ -1299,7 +1299,7 @@
     },
     {
      "k_number": "K221065",
-     "why": "Its indications are nearly identical to K223048's and match the new device's diagnostic and analysis intended use with the mammography and mobile exclusions. It is a server-based, browser-accessed DICOM viewer that connects to PACS. The indications appear before the 'SECTION 9 Page 3 of 7' footer.",
+     "why": "Its indications are nearly identical to K223048's and match the new device's diagnostic and analysis intended use with the mammography and mobile exclusions. It is a server-based, browser-accessed DICOM viewer that connects to PACS.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "MediLab is not intended for diagnostic use with mammography images.",
@@ -1312,7 +1312,7 @@
     },
     {
      "k_number": "K242838",
-     "why": "QuickRad is a web-based zero-footprint viewer available with cloud hosting, with MPR, measurement and PET viewing. It is broader (a PACS with AI integration and a reporting editor), and its full indications text is truncated in the excerpt, so intended-use overlap is only partial. Page number is not given in the excerpt.",
+     "why": "QuickRad is a web-based zero-footprint viewer available with cloud hosting, with MPR, measurement and PET viewing.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "QuickRad is an advanced PACS solution, available for on-premise or cloud hosting.",
@@ -1546,7 +1546,7 @@
    "ranked": [
     {
      "k_number": "K253009",
-     "why": "The only candidate that, like Diagnocat, is a concurrent-read CADe for periapical radiolucency on CBCT images of permanent teeth in patients 22 and older. It also outputs a PARL map, comparable to Diagnocat's segmentation and heat mapping. The excerpt does not give a page for this quote; the nearby text includes a 'Page 2 of 4' marker.",
+     "why": "The only candidate that, like Diagnocat, is a concurrent-read CADe for periapical radiolucency on CBCT images of permanent teeth in patients 22 and older. It also outputs a PARL map, comparable to Diagnocat's segmentation and heat mapping.",
      "same_intended_use": "yes",
      "same_technology": "yes",
      "quote": "DS Core Detect is a concurrent read, computer assisted detection software intended to aid the dentist in the incidental detection of permanent teeth that may be associated with periapical radiolucencies in CBCT images.",
@@ -1559,7 +1559,7 @@
     },
     {
      "k_number": "K242600",
-     "why": "A single-finding CADe for periapical radiolucency using machine learning with contour (polygon) localization, close to Diagnocat's segmentation. However, it works on 2D periapical radiographs rather than CBCT and covers patients 12 and older. No page number appears in the excerpt.",
+     "why": "A single-finding CADe for periapical radiolucency using machine learning with contour (polygon) localization, close to Diagnocat's segmentation. However, it works on 2D periapical radiographs rather than CBCT and covers patients 12 and older.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "Second Opinion PC uses machine learning to detect periapical radiolucencies.",
@@ -1572,7 +1572,7 @@
     },
     {
      "k_number": "K230144",
-     "why": "A CADe second reader whose findings include periapical radiolucency, with the same 22+ population as Diagnocat. It uses 2D intraoral and extraoral radiographs rather than CBCT and also detects caries and measures bone levels. No page number appears in the excerpt.",
+     "why": "A CADe second reader whose findings include periapical radiolucency, with the same 22+ population as Diagnocat. It uses 2D intraoral and extraoral radiographs rather than CBCT and also detects caries and measures bone levels.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "The device is aimed to be used with images from the patients of 22 years age and older without remaining primary dentition.",
@@ -1585,7 +1585,7 @@
     },
     {
      "k_number": "K242437",
-     "why": "A machine-learning CADe that detects and segments PARL in permanent teeth of patients 22 and older. It works on bitewing and periapical radiographs rather than CBCT, and it covers several other findings. No page number is given for this quote in the excerpt.",
+     "why": "A machine-learning CADe that detects and segments PARL in permanent teeth of patients 22 and older. It works on bitewing and periapical radiographs rather than CBCT, and it covers several other findings.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "It is intended to aid in the detection and segmentation of suspected dental findings which include: caries, periapical radiolucencies (PARL), restorations, and dental anatomy.",
@@ -1598,7 +1598,7 @@
     },
     {
      "k_number": "K250525",
-     "why": "A concurrent and second-reader machine-learning device that marks periapical radiolucency with mask overlays. It uses 2D panoramic radiographs in patients 16 and older and covers multiple findings. No page number appears in the excerpt.",
+     "why": "A concurrent and second-reader machine-learning device that marks periapical radiolucency with mask overlays. It uses 2D panoramic radiographs in patients 16 and older and covers multiple findings.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "intended to identify and mark regions, in panoramic radiographs, in relation to suspected dental findings which include: Caries, Periapical radiolucency, and Impacted third molars.",
@@ -1844,7 +1844,7 @@
     },
     {
      "k_number": "K231001",
-     "why": "This is a multi-category CADe for adult chest radiographs (Lungs, Pleura, Cardiac, Hardware) using deep learning and secondary-capture DICOM output, similar to the new device. Its category set is narrower, and the excerpt does not state a concurrent-read indication.",
+     "why": "This is a multi-category CADe for adult chest radiographs (Lungs, Pleura, Cardiac, Hardware) using deep learning and secondary-capture DICOM output, similar to the new device.",
      "same_intended_use": "partly",
      "same_technology": "yes",
      "quote": "DeepTek CXR Analyzer detects suspicious ROIs by analyzing adult frontal chest radiographs using deep learning algorithms and provides relevant annotations to assist radiologists with their interpretations.",
@@ -2154,7 +2154,7 @@
     },
     {
      "k_number": "K252199",
-     "why": "This is an enterprise PACS and multimodality viewer (LLZ) with an added automatic vessel analysis tool, which loosely parallels IES's PACS plus vessel quantification. The excerpt does not say the tool is for coronary X-ray angiography or that it uses deep learning.",
+     "why": "This is an enterprise PACS and multimodality viewer (LLZ) with an added automatic vessel analysis tool, which loosely parallels IES's PACS plus vessel quantification.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "a vessel analysis tool that provides the capability to automatically create vessel centrelines that can be used to monitor and analyze the progression of vascular diseases.",
@@ -2193,7 +2193,7 @@
     },
     {
      "k_number": "K242838",
-     "why": "This is a web-based PACS with a zero-footprint browser viewer, similar to the IES PACS and the IES_ZFPViewer. The excerpt shows no coronary angiographic quantification.",
+     "why": "This is a web-based PACS with a zero-footprint browser viewer, similar to the IES PACS and the IES_ZFPViewer.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "QuickRad’s ZFP viewer offers cross-platform accessibility without the need for additional native software installation.",
@@ -2337,7 +2337,7 @@
   },
   {
    "k_number": "K254085",
-   "device_name": "CARTO 3 EP Navigation System V9.0 with PIU Plus",
+   "device_name": "CARTO 3 EP Navigation System V9.0 with PIU Plus",
    "applicant": "Biosense Webster, Inc.",
    "decision_date": "2026-01-18",
    "product_code": "DQK",
@@ -2427,26 +2427,26 @@
    "ranked": [
     {
      "k_number": "K252302",
-     "why": "The new device's summary names CARTO 3 EP Navigation System Version 8.1 as its earlier device, and this candidate is that V8.1 system from the same sponsor, with the same indications wording, regulation and product code. The quoted line is on page 3 of 5 of the excerpt.",
+     "why": "The new device's summary names CARTO 3 EP Navigation System Version 8.1 as its earlier device, and this candidate is that V8.1 system from the same sponsor, with the same indications wording, regulation and product code.",
      "same_intended_use": "yes",
      "same_technology": "yes",
      "quote": "The indications for use for the CARTOTM 3 System V8.1 are identical",
      "page": 7,
      "quote_ok": true,
-     "device_name": "CARTO 3 EP Navigation System V8.1",
+     "device_name": "CARTO 3 EP Navigation System V8.1",
      "applicant": "Biosense Webster, Inc.",
      "decision_date": "2025-08-22",
      "is_accepted": true
     },
     {
      "k_number": "K231207",
-     "why": "This is the V8.0 software release, the version that V8.1 was built on. Its description of acquiring navigation catheter location and intracardiac ECG signals matches the new device's text, and its indications are identical (quote on page 3 of 8).",
+     "why": "This is the V8.0 software release, the version that V8.1 was built on. Its description of acquiring navigation catheter location and intracardiac ECG signals matches the new device's text, and its indications are identical.",
      "same_intended_use": "yes",
      "same_technology": "yes",
      "quote": "The indications for use for the CARTOTM 3 System V8.0 are identical",
      "page": 6,
      "quote_ok": true,
-     "device_name": "CARTO 3 EP Navigation System Software V8.0 (FG-5400-00, FG-5400-00U)",
+     "device_name": "CARTO 3 EP Navigation System Software V8.0 (FG-5400-00, FG-5400-00U)",
      "applicant": "Biosense Webster, Inc.",
      "decision_date": "2023-09-07",
      "is_accepted": false
@@ -2459,14 +2459,14 @@
      "quote": "Advanced Catheter Location (ACL) technology.",
      "page": 5,
      "quote_ok": true,
-     "device_name": "CARTO® 3 EP Navigation System with CARTOSOUND 4D Version 7.4",
+     "device_name": "CARTO® 3 EP Navigation System with CARTOSOUND 4D Version 7.4",
      "applicant": "Biosense Webster, Inc.",
      "decision_date": "2023-02-16",
      "is_accepted": false
     },
     {
      "k_number": "K221112",
-     "why": "This is the V7.3 CARTO 3 system with Advanced Focus Mapping, with the same indications (page 3 of 4 of the excerpt) and the same description language. It is an older software version with different mapping features.",
+     "why": "This is the V7.3 CARTO 3 system with Advanced Focus Mapping, with the same indications and the same description language. It is an older software version with different mapping features.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "The indications for use for the CARTO® 3 System with AFM are identical to the",
@@ -2479,7 +2479,7 @@
     },
     {
      "k_number": "K213264",
-     "why": "This is the V7.2 CARTO 3 system, with the same intended use (page 2 of 4) and the same regulation and product code (21 CFR 870.1425, DQK). It is several software generations older than the earlier device the new summary names.",
+     "why": "This is the V7.2 CARTO 3 system, with the same intended use and the same regulation and product code (21 CFR 870.1425, DQK). It is several software generations older than the earlier device the new summary names.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "The indications for use for the CARTO® 3 System are identical to the indications",
@@ -2726,7 +2726,7 @@
    "ranked": [
     {
      "k_number": "K250337",
-     "why": "This candidate is the closest match on intended use. It measures aortic aneurysms for pre-operative planning and sizing of interventions, and it uses AI segmentation of the aortic lumen and wall, which parallels the new device's AI aorto-iliac wall segmentation. It is under the same primary code, QIH. Limits: the text covers the abdominal aorta and CT only, not MRA, and it is cloud-based with an Analyst in the loop. Quote is from page 2 of 8.",
+     "why": "This candidate is the closest match on intended use. It measures aortic aneurysms for pre-operative planning and sizing of interventions, and it uses AI segmentation of the aortic lumen and wall, which parallels the new device's AI aorto-iliac wall segmentation. It is under the same primary code, QIH. Limits: the text covers the abdominal aorta and CT only, not MRA, and it is cloud-based with an Analyst in the loop.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "planning and sizing for cardiovascular intervention and surgery",
@@ -2739,7 +2739,7 @@
     },
     {
      "k_number": "K251987",
-     "why": "It segments and measures the aorta, iliacs and major branches on CT/CTA, with centerlines, CPR/MPR and 3D volume rendering, under product code QIH. These overlap the new device's body CTA vessel functions. Limits: the text shows CT only (no MRA), no head/neck coverage, and no stated pre-procedural planning claim. Quote is from the Indications for Use, page 2 of 6.",
+     "why": "It segments and measures the aorta, iliacs and major branches on CT/CTA, with centerlines, CPR/MPR and 3D volume rendering, under product code QIH. These overlap the new device's body CTA vessel functions. Limits: the text shows CT only (no MRA), no head/neck coverage, and no stated pre-procedural planning claim.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "The module segments the aorta, iliacs, and major branching vessels and provides 2D and 3D visualizations of the segmented vessels.",
@@ -2752,7 +2752,7 @@
     },
     {
      "k_number": "K244012",
-     "why": "It is CTA post-processing for arterial disease, including aneurysmal disease of the aorta and the iliac, femoral and popliteal arteries. It offers vessel centerlines, curved/straightened/cross-sectional MPR and diameter/distance measurements. Limits: it is CT only, its focus is stratification and plaque rather than pre-procedural planning, and it is product code LLZ. Quote is from the Device Description, page 1.",
+     "why": "It is CTA post-processing for arterial disease, including aneurysmal disease of the aorta and the iliac, femoral and popliteal arteries. It offers vessel centerlines, curved/straightened/cross-sectional MPR and diameter/distance measurements. Limits: it is CT only, its focus is stratification and plaque rather than pre-procedural planning, and it is product code LLZ.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "Processing CTA with Mosaic enables the creation of vessel centrelines from which measurements and image reformatting is possible.",
@@ -2765,7 +2765,7 @@
     },
     {
      "k_number": "K250181",
-     "why": "This is the same sponsor's (Philips) advanced visualization software. It handles both CT and MR, which matches the new device's CTA/MRA scope, and offers 3D segmentation, MPR, measurements and customizable reports. However, it is a general-purpose viewer, and the excerpt does not show it is an earlier version of AV Vascular. It may fit better as a reference device. Quote is from page 1.",
+     "why": "This is the same sponsor's (Philips) advanced visualization software. It handles both CT and MR, which matches the new device's CTA/MRA scope, and offers 3D segmentation, MPR, measurements and customizable reports. It may fit better as a reference device.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "displays clinical images from the following modality types: CT, CBCT – CT format, Spectral CT, MR",
@@ -2778,7 +2778,7 @@
     },
     {
      "k_number": "K241984",
-     "why": "It supports pre-procedural planning with automatic vessel segmentation, centerline detection and centerline-based MPR, under product code QIH. It is limited to TAVR and aortic valve anatomy, not general vascular assessment. The new device's comparison table names 3mensio Workstation, which appears in this candidate's comparison, but 3mensio itself is not among the candidates. Page number is not shown in the excerpt.",
+     "why": "It supports pre-procedural planning with automatic vessel segmentation, centerline detection and centerline-based MPR, under product code QIH. It is limited to TAVR and aortic valve anatomy, not general vascular assessment. The new device's comparison table names 3mensio Workstation, which appears in this candidate's comparison, but 3mensio itself is not among the candidates.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "with pre-operational planning and sizing for transcatheter aortic valve replacement (TAVR) procedures",
@@ -3027,7 +3027,7 @@
     },
     {
      "k_number": "K213706",
-     "why": "This is the earlier Siemens AI-Rad Companion Brain MR VA40 clearance, which added WMH. Its indications match the new device. The excerpt does not show the follow-up (longitudinal) analysis that the new device has.",
+     "why": "This is the earlier Siemens AI-Rad Companion Brain MR VA40 clearance, which added WMH. Its indications match the new device.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "In AI-Rad Companion Brain MR VA40, the quantification and visual assessment extends to white matter hyperintensities on the basis of T1 MPRAGE and T2 weighted FLAIR datasets.",
@@ -3321,7 +3321,7 @@
    "ranked": [
     {
      "k_number": "K203786",
-     "why": "This is the sponsor's earlier MAC 7 clearance. Its intended use and indications match the new device almost word for word, and it shares the same mobile, network-connected design. The new device adds 15-lead capture, which this excerpt does not show (it lists 3, 6 or 12 leads).",
+     "why": "This is the sponsor's earlier MAC 7 clearance. Its intended use and indications match the new device almost word for word, and it shares the same mobile, network-connected design.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "The MAC 7 Resting ECG Analysis System is intended to be used under the direct supervision of a licensed healthcare practitioner, by trained operators in a hospital, medical professional's facility or wherever ECG testing is performed.",
@@ -3334,7 +3334,7 @@
     },
     {
      "k_number": "K221321",
-     "why": "This is the sponsor's MAC 5 family. Its device description is nearly identical to the new device (mobile electrocardiograph, LAN/WiFi, MUSE interface), and its comparison table reproduces the MAC 7 indications. The excerpt shows only 3, 6 or 12 leads, so 15-lead support is not shown.",
+     "why": "This is the sponsor's MAC 5 family. Its device description is nearly identical to the new device (mobile electrocardiograph, LAN/WiFi, MUSE interface), and its comparison table reproduces the MAC 7 indications.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "The device can connect to a network, either through a wired LAN connection or via wireless WiFi access points.",
@@ -3360,7 +3360,7 @@
     },
     {
      "k_number": "K110266",
-     "why": "This is an older GE resting ECG system (MAC 5500 HD / MAC 3500). It has a similar intended use for adult and pediatric populations, 15-lead capability, and optional central-system transmission. The excerpt does not show WiFi or the newer software features.",
+     "why": "This is an older GE resting ECG system (MAC 5500 HD / MAC 3500). It has a similar intended use for adult and pediatric populations, 15-lead capability, and optional central-system transmission.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "systems deliver 3, 6, 12, or 15 lead ECG's, including interpretive analysis.",
@@ -3606,7 +3606,7 @@
    "ranked": [
     {
      "k_number": "K213721",
-     "why": "This is the only candidate whose excerpt mentions Brain Aneurysm, and the new device's comparison table cites a predicate for 'Brain Aneurysm (BA) findings above 5 mm size' using AHS/ACS modules and a Feed/Worklist desktop application, which matches this device's AHS/ACS/Worklist architecture. Its indications text is cut off and the page is not shown, so the BA indication must be confirmed from the full summary.",
+     "why": "",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "Notifications are in the form of a small pop-up containing patient name, accession number and the relevant pathology (e.g., BA).",
@@ -3619,7 +3619,7 @@
     },
     {
      "k_number": "K221314",
-     "why": "Its indications cover head CTA images, the same imaging cited for the predicate in the new device's comparison table, and it uses the AHS/ACS/Aidoc Desktop Application modules listed there. The pathology is cut off in the excerpt, so a BA indication cannot be confirmed from the given text.",
+     "why": "Its indications cover head CTA images, the same imaging cited for the predicate in the new device's comparison table, and it uses the AHS/ACS/Aidoc Desktop Application modules listed there.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "BriefCase is a radiological computer aided triage and notification software indicated for use in the analysis of head CTA images",
@@ -3803,7 +3803,7 @@
   },
   {
    "k_number": "K252164",
-   "device_name": "NorthStar Mapping System",
+   "device_name": "NorthStar Mapping System",
    "applicant": "Imricor Medical Systems",
    "decision_date": "2026-01-28",
    "product_code": "DQK",
@@ -3893,7 +3893,7 @@
    "ranked": [
     {
      "k_number": "K112007",
-     "why": "This is a catheter-based EP mapping system with 3D catheter navigation, and it is the only candidate whose text mentions importing MRI images and working in a magnetic-field environment, which comes closest to NorthStar's MR-integrated EP use. Its technology still differs: magnetic location sensors with merged prior images, rather than real-time iCMRI with active tracking coils. None of the candidates is an earlier Imricor device. The excerpt gives no page number for this quote.",
+     "why": "This is a catheter-based EP mapping system with 3D catheter navigation, and it is the only candidate whose text mentions importing MRI images and working in a magnetic-field environment, which comes closest to NorthStar's MR-integrated EP use. Its technology still differs: magnetic location sensors with merged prior images, rather than real-time iCMRI with active tracking coils. None of the candidates is an earlier Imricor device.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "import, register and merge CT or MRI structural images",
@@ -3906,7 +3906,7 @@
     },
     {
      "k_number": "K200484",
-     "why": "This is an EP mapping and navigation system that displays 3D anatomical and electroanatomical maps and catheter location, matching NorthStar's EA map and device-location display. It does not use MR imaging or MR tracking. The excerpt gives no page number for this quote.",
+     "why": "This is an EP mapping and navigation system that displays 3D anatomical and electroanatomical maps and catheter location, matching NorthStar's EA map and device-location display. It does not use MR imaging or MR tracking.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "The CARTO® 3 System provides information about the electrical activity of the heart and about catheter location during the procedure.",
@@ -3919,7 +3919,7 @@
     },
     {
      "k_number": "K162793",
-     "why": "It provides real-time 3D catheter visualization and electroanatomical maps during EP procedures, which overlaps NorthStar's EP mapping functions. Its localization is magnetic and impedance-based, not MRI-based. The excerpt gives no page number for this quote.",
+     "why": "It provides real-time 3D catheter visualization and electroanatomical maps during EP procedures, which overlaps NorthStar's EP mapping functions. Its localization is magnetic and impedance-based, not MRI-based.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "The mapping system allows real-time visualization of intracardiac catheters as well as display of cardiac maps in multiple formats.",
@@ -3932,7 +3932,7 @@
     },
     {
      "k_number": "K243892",
-     "why": "It offers real-time catheter visualization, cardiac maps and display of ablation data, which parallels NorthStar's ablation-point and therapy-delivery display. It uses magnetic/impedance localization rather than MRI. The excerpt gives no page number for this quote.",
+     "why": "It offers real-time catheter visualization, cardiac maps and display of ablation data, which parallels NorthStar's ablation-point and therapy-delivery display. It uses magnetic/impedance localization rather than MRI.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "When connected via a communication link to a compatible ablation system, the integrated mapping system displays ablation data such as temperature and power on the user interface.",
@@ -3945,7 +3945,7 @@
     },
     {
      "k_number": "K201094",
-     "why": "This is a 3D mapping and navigation system that displays EP catheter position and electroanatomical maps, which resembles NorthStar's description. It uses electromagnetic and impedance tracking rather than MRI. The excerpt gives no page number for this quote.",
+     "why": "This is a 3D mapping and navigation system that displays EP catheter position and electroanatomical maps, which resembles NorthStar's description. It uses electromagnetic and impedance tracking rather than MRI.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "capable of displaying the three-dimensional (3D) position of conventional electrophysiology catheters",
@@ -4231,7 +4231,7 @@
     },
     {
      "k_number": "K222035",
-     "why": "This desktop software runs on a hospital workstation and offers 2D/3D and VR viewing, measurements and annotations, for preoperative planning and intraoperative display, much like the new device's immersive 3D viewing. However, it is LLZ, and no ML segmentation is described in the excerpt.",
+     "why": "This desktop software runs on a hospital workstation and offers 2D/3D and VR viewing, measurements and annotations, for preoperative planning and intraoperative display, much like the new device's immersive 3D viewing.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "Users are able to make measurements, annotations, and apply fixed and manual image filters.",
@@ -4753,7 +4753,7 @@
    "ranked": [
     {
      "k_number": "K182344",
-     "why": "Its indications wording on signal processing, interval and heart rate measurement, interfacing with ECG management systems, adult use and advisory-only review closely matches the new device's indications. It differs because its focus is arrhythmia assessment from single-lead ECG, and the excerpt does not mention QT/QTc.",
+     "why": "Its indications wording on signal processing, interval and heart rate measurement, interfacing with ECG management systems, adult use and advisory-only review closely matches the new device's indications.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "RhythmAnalytics provides ECG signal processing and analysis, QRS and Ventricular Ectopic Beat detection, QRS feature extraction, interval measurement, heart rate measurement, and rhythm analysis.",
@@ -4766,7 +4766,7 @@
     },
     {
      "k_number": "K180432",
-     "why": "This is software that measures 12-lead resting ECG for use in hospitals by qualified professionals, with physician confirm/edit/delete. That matches the new device's professional setting and its view/edit/approve/reject workflow. It also performs diagnostic interpretation, which the new device does not, and the excerpt does not state QT measurement.",
+     "why": "This is software that measures 12-lead resting ECG for use in hospitals by qualified professionals, with physician confirm/edit/delete. That matches the new device's professional setting and its view/edit/approve/reject workflow.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "the interpretation by the analysis program may then be confirmed, edited, or deleted by the physician.",
@@ -4779,7 +4779,7 @@
     },
     {
      "k_number": "K131045",
-     "why": "This is analysis software for data from ambulatory or resting ECG devices that provides interval and heart rate measurement and interfaces with ECG management systems, and its report contains no diagnostic interpretation. The excerpt is arrhythmia-focused and does not mention QT/QTc or ML.",
+     "why": "This is analysis software for data from ambulatory or resting ECG devices that provides interval and heart rate measurement and interfaces with ECG management systems, and its report contains no diagnostic interpretation.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "QRS feature extraction, interval measurement, heart rate measurement, and rhythm analysis for the captured data.",
@@ -4805,7 +4805,7 @@
     },
     {
      "k_number": "K201985",
-     "why": "This is an AliveCor SaMD API library for adults that detects QRS complexes and reports heart rate. It is mainly a rhythm-analysis library for ambulatory devices, and the excerpt does not mention QT or interval measurement. Note that the predicates actually named in the new device text (CardioLogs ECG Analysis Platform, AliveCor QT Service) are not among these candidates.",
+     "why": "This is an AliveCor SaMD API library for adults that detects QRS complexes and reports heart rate. Note that the predicates actually named in the new device text (CardioLogs ECG Analysis Platform, AliveCor QT Service) are not among these candidates.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "Detecting QRS complexes in an ECG,",
@@ -5041,7 +5041,7 @@
    "ranked": [
     {
      "k_number": "K241831",
-     "why": "The new device's own comparison names 'TransparaTM 2.1.0' from 'ScreenPoint Medical B.V.' under QDQ as its comparison device, which matches this clearance. Both are concurrent screening reading aids built on deep learning with no end-user interface. However, Transpara reads mammograms, while the new device reads lung low-dose CT. Page number not given in the excerpt.",
+     "why": "The new device's own comparison names 'TransparaTM 2.1.0' from 'ScreenPoint Medical B.V.' under QDQ as its comparison device, which matches this clearance. Both are concurrent screening reading aids built on deep learning with no end-user interface. However, Transpara reads mammograms, while the new device reads lung low-dose CT.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "Transpara software is intended for use as a concurrent reading aid for physicians",
@@ -5054,7 +5054,7 @@
     },
     {
      "k_number": "K221347",
-     "why": "This is an earlier Transpara version with the same concurrent screening reading-aid indication and deep learning processing server. The text does not support that the new device compared itself to this version, and it reads breast images, not lung CT. Page number not given in the excerpt.",
+     "why": "This is an earlier Transpara version with the same concurrent screening reading-aid indication and deep learning processing server. The text does not support that the new device compared itself to this version, and it reads breast images, not lung CT.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "Transpara® software is intended for use as a concurrent reading aid for physicians",
@@ -5067,7 +5067,7 @@
     },
     {
      "k_number": "K210404",
-     "why": "This is an earlier Transpara version (1.7.0) with the same concurrent reading-aid indication and a deep learning processing server whose user interface is left to third parties. It reads breast images, not lung CT. Page number not given in the excerpt.",
+     "why": "This is an earlier Transpara version (1.7.0) with the same concurrent reading-aid indication and a deep learning processing server whose user interface is left to third parties. It reads breast images, not lung CT.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "Transpara® software is intended for use as a concurrent reading aid for physicians",
@@ -5080,7 +5080,7 @@
     },
     {
      "k_number": "K193229",
-     "why": "This earlier Transpara gives deep learning region scores of suspicion per finding, comparable to the new device's per-nodule malignancy score. It is limited to mammography and DBT. Page number not given in the excerpt.",
+     "why": "This earlier Transpara gives deep learning region scores of suspicion per finding, comparable to the new device's per-nodule malignancy score. It is limited to mammography and DBT.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "Decision support is provided by region scores on a scale ranging from 0-100, with higher scores indicating a higher level of suspicion.",
@@ -5093,7 +5093,7 @@
     },
     {
      "k_number": "K192854",
-     "why": "MammoScreen is a QDQ concurrent screening reading aid that scores findings on a 1-10 suspicion scale, similar to the new device's 1-10 per-nodule score. It reads FFDM and includes a web interface, unlike the new device, which has no viewer. The quote is on page 3 of 21.",
+     "why": "MammoScreen is a QDQ concurrent screening reading aid that scores findings on a 1-10 suspicion scale, similar to the new device's 1-10 per-nodule score. It reads FFDM and includes a web interface, unlike the new device, which has no viewer.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "findings on a 1-10 scale, with increasing level of suspicion.",
@@ -5331,7 +5331,7 @@
    "ranked": [
     {
      "k_number": "K213215",
-     "why": "Most likely predicate. The new device's comparison table mirrors this device's wording: the same imaging sources (CT, Angio CT, MRI, CBCT, PET, SPECT), 3D holograms for pre-operative planning, the same use environments (operating rooms, office, HMD for information only), the same users, and HoloLens 2 hardware. The page number is not shown in the excerpt.",
+     "why": "Most likely predicate. The new device's comparison table mirrors this device's wording: the same imaging sources (CT, Angio CT, MRI, CBCT, PET, SPECT), 3D holograms for pre-operative planning, the same use environments (operating rooms, office, HMD for information only), the same users, and HoloLens 2 hardware.",
      "same_intended_use": "yes",
      "same_technology": "yes",
      "quote": "VSI HoloMedicine is a software device for displaying digital medical images acquired from CT, Angio CT, MRI,",
@@ -5344,7 +5344,7 @@
     },
     {
      "k_number": "K221870",
-     "why": "This software visualizes DICOM in 3D for surgical planning on a monitor or a holographic HMD. Its stated use environments match the new device's list word for word. Its indications are broader, covering general image display with mammography restrictions. The page number is not confirmed in the excerpt.",
+     "why": "This software visualizes DICOM in 3D for surgical planning on a monitor or a holographic HMD. Its stated use environments match the new device's list word for word. Its indications are broader, covering general image display with mammography restrictions.",
      "same_intended_use": "partly",
      "same_technology": "yes",
      "quote": "CarnaLife® Holo is intended to be used in operating rooms; office environments",
@@ -5357,7 +5357,7 @@
     },
     {
      "k_number": "K230249",
-     "why": "A stand-alone platform that turns CT/MR DICOM into 3D for surgical planning, viewed on a monitor or in AR on Microsoft HoloLens 2, which is the same HMD the new device names. The excerpt contains no indications-for-use text to compare against.",
+     "why": "A stand-alone platform that turns CT/MR DICOM into 3D for surgical planning, viewed on a monitor or in AR on Microsoft HoloLens 2, which is the same HMD the new device names.",
      "same_intended_use": "partly",
      "same_technology": "yes",
      "quote": "Ikshana is a stand-alone modular software platform to be used by clinicians for the visualization of",
@@ -5370,7 +5370,7 @@
     },
     {
      "k_number": "K232339",
-     "why": "An AR application on an HMD for preoperative surgical planning from CT/MRI data, similar in purpose to the new device. It handles 3D models prepared by a separate service rather than direct multi-modality DICOM viewing, and the excerpt says it is not used intraoperatively.",
+     "why": "An AR application on an HMD for preoperative surgical planning from CT/MRI data, similar in purpose to the new device.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "application allows the user to manipulate one or more 3D models in real time in an Augmented",
@@ -5625,7 +5625,7 @@
    "ranked": [
     {
      "k_number": "K151787",
-     "why": "Same sponsor's earlier Holter System. Its intended use and four indications (arrhythmia/ischemia, ST changes, anti-arrhythmic drug response, pacemakers) match the new device's ECG indications word for word, and the new device's comparison table quotes this SE-2003/SE-2012 intended use. It covers ECG only, with no ABP function shown in the excerpt.",
+     "why": "Same sponsor's earlier Holter System. Its intended use and four indications (arrhythmia/ischemia, ST changes, anti-arrhythmic drug response, pacemakers) match the new device's ECG indications word for word, and the new device's comparison table quotes this SE-2003/SE-2012 intended use.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "The SE-2003/SE-2012 Holter System (including recorder and",
@@ -5638,7 +5638,7 @@
     },
     {
      "k_number": "K132437",
-     "why": "PC-based Holter analysis software for acquisition, analysis, edit, review and report of ambulatory ECG and multi-parameter data, including pacemaker function analysis. The excerpt does not mention ABP specifically.",
+     "why": "PC-based Holter analysis software for acquisition, analysis, edit, review and report of ambulatory ECG and multi-parameter data, including pacemaker function analysis.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "MIARS Halter Analysis Workstation is designed for acquisition, analysis, edit, review, report and",
@@ -5651,7 +5651,7 @@
     },
     {
      "k_number": "K162023",
-     "why": "Holter analysis software for acquisition, analysis, edit, review and reporting of ambulatory ECG in adult and pediatric patients, with pacemaker and ischemia indications. The excerpt shows no ABP function.",
+     "why": "Holter analysis software for acquisition, analysis, edit, review and reporting of ambulatory ECG in adult and pediatric patients, with pacemaker and ischemia indications.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "The CardioDay V2.5 Holter Analysis Software is designed for the acquisition, analysis, edit, review, report, and storage of ambulatory and multi-parameter ECG data.",

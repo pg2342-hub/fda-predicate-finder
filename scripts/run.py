@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -16,6 +17,19 @@ from pf.fda import DATA  # noqa: E402
 from pf.llm import ClaudeLLM, ReplayLLM  # noqa: E402
 
 SHORTLIST = 12
+PAGE_TALK = re.compile(r"\s*\((?:[^()]*\bpages?\b[^()]*)\)|\s*[^.]*\b(?:page not shown|not shown in the excerpt)[^.]*\.", re.I)
+
+
+def drop_page_talk(s: str) -> str:
+    """The model sees excerpts without page numbers and sometimes guesses one in its prose. Code locates
+    every quote's real page, so those guesses are dropped from the display."""
+    s = PAGE_TALK.sub("", s)
+    keep = [x for x in re.split(r"(?<=[.!?])\s+", s) if not re.search(r"\bpages?\b|\bexcerpt\b", x, re.I)]
+    return " ".join(keep).strip()
+
+
+def tidy(s: str) -> str:
+    return re.sub(r" +", " ", re.sub(r"[\x00-\x1f\x7f-\x9f\ufffd]+", " ", s or "")).strip()
 
 
 def pages_of(k: str):
@@ -74,10 +88,11 @@ def main(replay: bool):
         k = c["subject"]["k_number"]
         ranked = ranks[k].get("ranked", [])[:5]
         for r in ranked:
+            r["why"] = drop_page_talk(r["why"])
             r["page"] = cite.locate(r["quote"], pages_of(r["k_number"]) or [])
             r["quote_ok"] = r["page"] > 0
             meta = records.get(r["k_number"], {})
-            r["device_name"], r["applicant"], r["decision_date"] = meta.get("device_name", ""), meta.get("applicant", ""), meta.get("decision_date", "")
+            r["device_name"], r["applicant"], r["decision_date"] = tidy(meta.get("device_name", "")), meta.get("applicant", ""), meta.get("decision_date", "")
             r["is_accepted"] = r["k_number"] in c["truth"]
         tbl = tables.get(k, {})
         checks = []
@@ -93,7 +108,7 @@ def main(replay: bool):
         ks = [r["k_number"] for r in ranked]
         s = c["subject"]
         out.append({
-            "k_number": s["k_number"], "device_name": s["device_name"], "applicant": s["applicant"],
+            "k_number": s["k_number"], "device_name": tidy(s["device_name"]), "applicant": s["applicant"],
             "decision_date": s["decision_date"], "product_code": s["product_code"],
             "accepted": c["truth"], "accepted_records": s["truth_records"],
             "pool_size": c["pool_size"], "truth_in_pool": c["truth_in_pool"],
@@ -110,7 +125,7 @@ def main(replay: bool):
                "table_quotes": sum(o["table_quotes"] for o in out),
                "rank_quotes_ok": sum(r["quote_ok"] for o in out for r in o["ranked"]),
                "rank_quotes": sum(len(o["ranked"]) for o in out)}
-    if not replay or (ROOT / "runs" / "claude" / "run.json").exists():
+    if True:  # cost and model come from the recorded calls, live or replayed
         calls = llm.calls
         summary["cost_usd"] = round(sum(v.get("cost_usd", 0) for v in calls.values()), 2)
         summary["model"] = next((v.get("model") for v in calls.values() if v.get("model")), "")

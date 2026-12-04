@@ -95,8 +95,9 @@
 .funnel .big{font-family:var(--serif);font-weight:300;font-size:26px;fill:var(--ink)}
 .ws{display:grid;grid-template-columns:15em minmax(0,1fr);gap:0;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--paper)}
 .dl{border-right:1px solid var(--rule);background:#f7f7f5;max-height:860px;overflow:auto}
-.dl button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:11px 14px;border:0;border-bottom:1px solid var(--rule-soft);background:transparent;cursor:pointer;font:400 14px/1.35 var(--sans);color:var(--ink)}
-.dl button[aria-selected=true]{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.dl button{display:flex;justify-content:flex-start;min-height:0;border-radius:0;box-shadow:none;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:11px 14px;border:0;border-bottom:1px solid var(--rule-soft);background:transparent;cursor:pointer;font:400 14px/1.35 var(--sans);color:var(--ink)}
+.dl button[aria-selected=true]{background:var(--paper);box-shadow:inset 3px 0 0 var(--ink)}
+.dl button:hover{background:var(--paper)}
 .dl button i{flex:none;width:12px;height:12px;border-radius:3px;margin-top:4px;border:1.5px solid var(--ink)}
 .dl button i.pass{background:var(--green);border-color:var(--green)}
 .dl button i.near{background:repeating-linear-gradient(45deg,var(--green) 0 2px,transparent 2px 5px);border-color:var(--green)}
@@ -141,6 +142,7 @@ table.cmp td .q{font-size:12px}
  __FUNNEL__
  <p class="note">__FUNNELNOTE__</p>
  <h2 id="devices">Every device</h2>
+ <p class="note" style="margin-top:0">In the list, a filled square means the top pick was the accepted predicate, hatched means it was in the top 5, an outline means it was missed, and black means it was out of reach.</p>
  <div class="ws"><div class="dl" role="tablist" aria-label="Devices" id="dl"></div><div class="dv" id="dv" role="tabpanel"></div></div>
 </div>
 <aside class="side" aria-label="About this build">
