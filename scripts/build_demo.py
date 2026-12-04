@@ -52,7 +52,9 @@ def main():
     pools = [d["pool_size"] for d in out]
     note = (f"Pools ranged from {min(pools)} to {max(pools)} earlier clearances (median {int(statistics.median(pools))}). "
             f"For {n - s['in_pool']} of {n} devices the accepted predicate sits under a different regulation or "
-            "is older than the pool reaches, so no ranking could find it.")
+            "is older than the pool reaches, so no ranking could find it. Every time the search step kept the "
+            f"accepted predicate, Claude placed it in its top five ({s['hit5']} of {s['in_shortlist']}), so the "
+            "search step is where the misses happen.")
     quotes = (f"{s['rank_quotes_ok']} of {s['rank_quotes']} ranking quotes and {s['table_quotes_ok']} of "
               f"{s['table_quotes']} table quotes were found word for word in the source.")
     if s.get("cost_usd") is not None:

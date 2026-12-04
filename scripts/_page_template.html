@@ -128,10 +128,10 @@ table.cmp td .q{font-size:12px}
 </style></head><body><main>
 <div class="head">
 <h1>510(k) predicate finder</h1>
-<p class="lead">Give it a new device's indications and description. It searches earlier FDA clearances under the same regulation, ranks the five most likely predicates, and drafts the substantial-equivalence comparison table with every cell quoted from a public 510(k) summary.</p>
+<p class="lead">Give it a new device's indications and description. It searches up to 700 earlier FDA clearances under the same regulation, ranks the five most likely predicates, and drafts the substantial-equivalence comparison table with every cell quoted from a public 510(k) summary.</p>
 </div>
 <section class="verdict" aria-labelledby="verdict-h">
- <div class="vhead"><h2 id="verdict-h">20 devices cleared in 2026, checked against the predicate FDA accepted</h2><p>A hit means the device's own 510(k) summary names that device as its predicate</p></div>
+ <div class="vhead"><h2 id="verdict-h">20 devices cleared in 2026, checked against the predicate FDA accepted</h2><p>A hit means the device's own 510(k) summary names that device as its primary predicate</p></div>
  __ROWS__
  <div class="legend"><span><i class="pass"></i>Accepted predicate found</span><span><i class="fail"></i>Missed</span><span><i class="crit"></i>Out of reach: not in the candidate pool</span><span>Each square is one device. Select one to open it below.</span></div>
 </section>
@@ -147,7 +147,7 @@ table.cmp td .q{font-size:12px}
 </div>
 <aside class="side" aria-label="About this build">
  <nav aria-label="On this page"><a href="#why">Why start with the predicate</a><a href="#funnel">Where it drops out</a><a href="#devices">Every device</a></nav>
- <div><h3>Data</h3><p>All public. Device records from the openFDA 510(k) API; text from the 510(k) summary PDFs on accessdata.fda.gov. The 20 test devices are the first 2026 clearances (up to four per product code) whose summary names a predicate. The model sees each device's summary with its predicate section, K-numbers and predicate names removed. Nothing is synthetic.</p></div>
+ <div><h3>Data</h3><p>All public. Device records from the openFDA 510(k) API; text from the 510(k) summary PDFs on accessdata.fda.gov. The 20 test devices are the first 2026 clearances (up to four per product code) whose summary names a predicate. The model sees only the new device's indications (from FDA Form 3881) and its device description, each cut at the first line that compares it with another device, with every K-number and the predicates' names and makers removed. A test checks this on all 20 devices. Nothing is synthetic.</p></div>
  <div><h3>How it is checked</h3><p>Code finds every quote on a page of the source PDF. __QUOTES__</p></div>
  <div><h3>Run it yourself</h3><p>Python 3.12. Replays the recorded Claude run with no API key.</p><pre>pip install -r requirements.txt
 python scripts/run.py --replay</pre></div>
