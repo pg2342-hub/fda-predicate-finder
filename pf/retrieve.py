@@ -6,6 +6,7 @@ import re
 
 from rank_bm25 import BM25Okapi
 
+BOOST = 0.15
 STOPWORDS = set("""a an the of and or to in for on with by is are be as at from that this which it its
 device devices software system k510 510k summary fda food drug administration indications use intended
 patient patients may not any all can used using such than other""".split())
@@ -27,7 +28,7 @@ def shortlist(query: str, docs: dict[str, str], applicant: str, applicants: dict
         same = _norm(applicants.get(k, "")) == _norm(applicant) and applicant
         out.append((k, round(float(s) / top, 4), bool(same)))
     # a sponsor's own earlier clearance is the most common predicate, so it gets a small boost
-    out.sort(key=lambda x: x[1] + (0.15 if x[2] else 0), reverse=True)
+    out.sort(key=lambda x: x[1] + (BOOST if x[2] else 0), reverse=True)
     return out[:n]
 
 

@@ -15,3 +15,11 @@ def found(quote: str, pages: list[str], page: int) -> bool:
     if not q or page < 1 or page > len(pages):
         return False
     return q in norm(pages[page - 1])
+
+
+def locate(quote: str, pages: list[str]) -> int:
+    """Page number (1-based) where the quote appears, or 0 if it appears nowhere."""
+    for i in range(len(pages)):
+        if found(quote, pages, i + 1):
+            return i + 1
+    return 0

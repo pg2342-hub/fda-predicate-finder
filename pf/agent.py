@@ -20,22 +20,21 @@ RANK_SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["ranked"],
     "properties": {"ranked": {"type": "array", "items": {
         "type": "object", "additionalProperties": False,
-        "required": ["k_number", "why", "same_intended_use", "same_technology", "quote", "page"],
+        "required": ["k_number", "why", "same_intended_use", "same_technology", "quote"],
         "properties": {
             "k_number": {"type": "string"},
             "why": {"type": "string"},
             "same_intended_use": {"type": "string", "enum": ["yes", "partly", "no"]},
             "same_technology": {"type": "string", "enum": ["yes", "partly", "no"]},
-            "quote": {"type": "string"},
-            "page": {"type": "integer"}}}}},
+            "quote": {"type": "string"}}}}},
 }
 
 ROWS = ["Intended use and indications", "Target condition or finding", "Input data",
         "How it works (algorithm and technology)", "Output and how the user sees it",
         "Intended user and setting", "Performance testing"]
 
-CELL = {"type": "object", "additionalProperties": False, "required": ["text", "quote", "page"],
-        "properties": {"text": {"type": "string"}, "quote": {"type": "string"}, "page": {"type": "integer"}}}
+CELL = {"type": "object", "additionalProperties": False, "required": ["text", "quote"],
+        "properties": {"text": {"type": "string"}, "quote": {"type": "string"}}}
 TABLE_SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["rows", "differences"],
     "properties": {
@@ -48,45 +47,34 @@ TABLE_SCHEMA = {
 }
 
 
-def paged(pages: list[str], limit: int = 1800) -> str:
-    out = []
-    for i, p in enumerate(pages):
-        if not p.strip():
-            continue
-        out.append(f"[page {i + 1}]\n{p.strip()[:limit]}")
-    return "\n".join(out)
-
-
 def rank_prompt(subject_text: str, cands: list[dict]) -> str:
-    blocks = []
-    for c in cands:
-        blocks.append(
-            f"=== {c['k_number']} | {c['device_name']} | {c['applicant']} | cleared {c['decision_date']} | "
-            f"product code {c['product_code']}\n{paged(c['pages'][:4], 1400)}")
+    blocks = [f"=== {c['k_number']} | {c['device_name']} | {c['applicant']} | cleared {c['decision_date']} | "
+              f"product code {c['product_code']}\n{c['text'][:2500]}" for c in cands]
     return (
-        "NEW DEVICE (indications and description, predicate details removed)\n"
-        f"[page 1]\n{subject_text}\n\n"
-        "CANDIDATE PREDICATES (earlier clearances under the same regulation, pre-ranked by text similarity)\n"
-        + "\n\n".join(blocks) +
+        "NEW DEVICE (from its 510(k) summary, with predicate details removed)\n"
+        f"{subject_text}\n\n"
+        "CANDIDATE PREDICATES (earlier clearances under the same regulation, pre-ranked by text similarity; "
+        "excerpts of each 510(k) summary)\n" + "\n\n".join(blocks) +
         "\n\nRank the 5 candidates most likely to serve as the predicate for the new device, best first. "
-        "Judge on intended use first, then technology. For each, give one or two plain sentences on why, "
-        "and one exact quote from that candidate's text (with its page number) that shows the closest match."
+        "Judge on intended use first, then technology. A sponsor's own earlier version of the device is often "
+        "the predicate when the text supports it. For each, give one or two plain sentences on why, and one "
+        "exact quote (one sentence or less) from that candidate's excerpt that shows the closest match."
     )
 
 
 def table_prompt(subject_text: str, pred: dict) -> str:
     rows = "\n".join(f"- {r}" for r in ROWS)
     return (
-        "NEW DEVICE (indications and description)\n"
-        f"[page 1]\n{subject_text}\n\n"
+        "NEW DEVICE (from its 510(k) summary)\n"
+        f"{subject_text}\n\n"
         f"PREDICATE {pred['k_number']} | {pred['device_name']} | {pred['applicant']}\n"
-        f"{paged(pred['pages'], 2600)}\n\n"
+        f"{pred['text'][:9000]}\n\n"
         "Draft the substantial-equivalence comparison table with exactly these rows:\n" + rows +
         "\n\nFor each row give the new device's cell and the predicate's cell. Each cell has a short plain "
-        "summary (text), one exact quote from that device's text that supports it (quote), and its page "
-        "(the new device text is all page 1). If the text does not state it, set text to \"Not stated\", "
-        "quote to \"\" and page to 0. Mark match as same, similar, different or not stated. Then list the "
-        "differences a reviewer would need to address (as plain sentences)."
+        "summary (text) and one exact quote, one sentence or less, copied from that device's text above that "
+        "supports it (quote). If the text does not state it, set text to \"Not stated\" and quote to \"\". "
+        "Mark match as same, similar, different or not stated. Then list the differences a reviewer would "
+        "need to address, as plain sentences."
     )
 
 

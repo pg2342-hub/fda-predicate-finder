@@ -35,7 +35,7 @@ def prepare():
         for k in s["pool"]:
             p = pages_of(k)
             if p:
-                docs[k] = "\n".join(p)
+                docs[k] = records.get(k, {}).get("device_name", "") + "\n" + parse.subject_input(p, [])
                 apps[k] = records.get(k, {}).get("applicant", "")
         short = retrieve.shortlist(text, docs, s["applicant"], apps, SHORTLIST)
         truth = s["truth"]["predicates"]
@@ -50,7 +50,7 @@ def cand(k, records):
     r = records.get(k, {"k_number": k})
     return {"k_number": k, "device_name": r.get("device_name", ""), "applicant": r.get("applicant", ""),
             "decision_date": r.get("decision_date", ""), "product_code": r.get("product_code", ""),
-            "pages": pages_of(k) or []}
+            "text": parse.subject_input(pages_of(k) or [], [], limit=9000)}
 
 
 def main(replay: bool):
@@ -74,7 +74,8 @@ def main(replay: bool):
         k = c["subject"]["k_number"]
         ranked = ranks[k].get("ranked", [])[:5]
         for r in ranked:
-            r["quote_ok"] = cite.found(r["quote"], pages_of(r["k_number"]) or [], r["page"])
+            r["page"] = cite.locate(r["quote"], pages_of(r["k_number"]) or [])
+            r["quote_ok"] = r["page"] > 0
             meta = records.get(r["k_number"], {})
             r["device_name"], r["applicant"], r["decision_date"] = meta.get("device_name", ""), meta.get("applicant", ""), meta.get("decision_date", "")
             r["is_accepted"] = r["k_number"] in c["truth"]
@@ -84,7 +85,8 @@ def main(replay: bool):
             for side, pg in (("new_device", [c["text"]]), ("predicate", pages_of(c["top"]) or [])):
                 cell = row[side]
                 if cell["quote"]:
-                    cell["quote_ok"] = cite.found(cell["quote"], pg, cell["page"])
+                    cell["page"] = cite.locate(cell["quote"], pg)
+                    cell["quote_ok"] = cell["page"] > 0
                     checks.append(cell["quote_ok"])
                 else:
                     cell["quote_ok"] = None
