@@ -16,9 +16,9 @@ def test_predicates_vs_references():
 
 
 def test_subject_input_hides_predicate():
-    text = parse.subject_input(PAGES, ["AcmeView"])
+    text = parse.subject_input(PAGES, {"AcmeView"})
     assert "K201234" not in text and "AcmeView" not in text and "predicate" not in text.lower()
-    assert "chest CT" in text and "pneumothorax" in text and "Sensitivity 95%" in text
+    assert "chest CT" in text and "pneumothorax" in text and "Sensitivity 95%" not in text
     assert "Same algorithm" not in text
 
 

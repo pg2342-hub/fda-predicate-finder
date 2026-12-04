@@ -70,18 +70,75 @@ def sections(text: str) -> list[tuple[str, str]]:
     return out
 
 
-def subject_input(pages: list[str], device_names: list[str], limit: int = 7000) -> str:
-    """What a sponsor has before picking a predicate: the 510(k) summary's device, indications,
-    description and testing sections. Predicate, comparison and conclusion sections are dropped, and
-    any K-number, predicate device name or line that mentions a predicate is removed."""
+COMPARE = re.compile(r"\b(same|similar|identical|substantial(ly)?|equivalen\w*|comparison|comparable|"
+                     r"subject device|proposed device|cleared device|previous(ly)? cleared|prior version|"
+                     r"predicate|reference device|legally marketed)\b", re.I)
+NAME_FIELD = re.compile(r"(trade\s*/?\s*device name|trade name|device name|proprietary name|applicant|manufacturer|"
+                        r"510\(k\) (holder|owner)|company|sponsor)\s*[:\-]?\s*(.{2,90})", re.I)
+GENERIC = set("""inc ltd llc corp co gmbh limited company corporation technologies technology medical systems system
+software device devices the and for with of ai solutions health healthcare imaging image platform version""".split())
+
+
+def _tokens(s: str) -> set[str]:
+    return {t for t in re.findall(r"[A-Za-z][A-Za-z0-9\-\.]*[A-Za-z0-9]", s) if len(t) >= 3}
+
+
+def identity_strings(pages: list[str], own: str, predicates: list[str], records: list[dict]) -> list[str]:
+    """Names, makers and trade names the summary gives for its predicates, from the text around each
+    predicate K-number and from the openFDA records."""
+    text = "\n".join(pages)
+    found = []
+    for k in predicates:
+        for m in re.finditer(re.escape(k), text):
+            win = text[max(0, m.start() - 160):m.end() + 260]
+            found += [g.group(3).split("\n")[0] for g in NAME_FIELD.finditer(win)]
+            pre = text[max(0, m.start() - 80):m.start()].split("\n")[-1]
+            found.append(re.sub(r"[(\[:]\s*$", "", pre))
+    for r in records:
+        found += [r.get("device_name", ""), r.get("applicant", "")]
+    return [f.strip() for f in found if f and f.strip()]
+
+
+def strip_tokens(names: list[str], subject_name: str, subject_applicant: str, generic: set[str]) -> set[str]:
+    """Distinctive words in the predicates' names and makers. Words that are generic across the corpus,
+    or that belong to the new device's own name or sponsor, stay."""
+    own = {t.lower() for t in _tokens(subject_name + " " + subject_applicant)}
+    out = set()
+    for n in names:
+        for t in _tokens(n):
+            tl = t.lower()
+            if tl in GENERIC or tl in generic or tl in own or tl.isdigit():
+                continue
+            out.add(t)
+    return out
+
+
+def subject_input(pages: list[str], strip: set[str] | None = None, limit: int = 6000) -> str:
+    """What a sponsor has before picking a predicate: the 510(k) summary's indications for use and device
+    description only. Lines that compare the device with another one are dropped, and every K-number and
+    every distinctive word of the predicates' names and makers is removed."""
+    text = "\n".join(pages)
+    m = START.search(text, 1500) or START.search(text)
+    body = text[m.start():] if m else "\n".join(pages[2:] or pages)
+    secs = [f"{h}\n{b.strip()}" for h, b in sections(body) if KEEP_FIRST.search(h) and not DROP.search(h)]
+    out = "\n\n".join(secs)
+    out = KNUM_LOOSE.sub("[K-number removed]", out)
+    lines = [ln for ln in out.split("\n") if not BOILER.search(ln) and not COMPARE.search(ln)]
+    out = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    for t in sorted(strip or (), key=len, reverse=True):
+        out = re.sub(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", "[name removed]", out, flags=re.I)
+    return out[:limit]
+
+
+def candidate_text(pages: list[str], limit: int = 9000) -> str:
+    """A candidate's indications and description (its own comparison sections dropped)."""
     text = "\n".join(pages)
     m = START.search(text, 1500) or START.search(text)
     body = text[m.start():] if m else "\n".join(pages[2:] or pages)
     secs = [(h, b) for h, b in sections(body) if h != "preamble" and not DROP.search(h)]
     first = [f"{h}\n{b.strip()}" for h, b in secs if KEEP_FIRST.search(h)]
     rest = [f"{h}\n{b.strip()}" for h, b in secs if not KEEP_FIRST.search(h)]
-    out = _clean("\n\n".join(first), device_names)
-    tail = _clean("\n\n".join(rest), device_names)
+    out = _clean("\n\n".join(first), [])
     if len(out) < limit:
-        out += "\n\n" + tail[:limit - len(out)]
+        out += "\n\n" + _clean("\n\n".join(rest), [])[:limit - len(out)]
     return out[:limit]

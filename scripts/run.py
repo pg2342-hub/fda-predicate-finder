@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pf import agent, cite, parse, retrieve  # noqa: E402
+from pf import agent, cite, inputs, parse, retrieve  # noqa: E402
 from pf.fda import DATA  # noqa: E402
 from pf.llm import ClaudeLLM, ReplayLLM  # noqa: E402
 
@@ -42,20 +42,19 @@ def prepare():
     records = json.loads((DATA / "records.json").read_text())
     cases = []
     for s in subjects:
-        sp = pages_of(s["k_number"])
-        names = [r.get("device_name", "") for r in s["truth_records"]]
-        text = f"Sponsor: {s['applicant']}\nDevice name: {s['device_name']}\n\n" + parse.subject_input(sp, names)
+        text, _ = inputs.subject_view(s)
         docs, apps = {}, {}
         for k in s["pool"]:
             p = pages_of(k)
             if p:
-                docs[k] = records.get(k, {}).get("device_name", "") + "\n" + parse.subject_input(p, [])
+                docs[k] = records.get(k, {}).get("device_name", "") + "\n" + parse.candidate_text(p, 4000)
                 apps[k] = records.get(k, {}).get("applicant", "")
         short = retrieve.shortlist(text, docs, s["applicant"], apps, SHORTLIST)
-        truth = s["truth"]["predicates"]
-        cases.append({"subject": s, "text": text, "shortlist": short, "truth": truth,
-                      "truth_in_pool": any(t in docs for t in truth),
-                      "truth_in_shortlist": any(t in [x[0] for x in short] for t in truth),
+        primary = s["truth"]["predicates"][0]
+        cases.append({"subject": s, "text": text, "shortlist": short, "truth": [primary],
+                      "all_listed": s["truth"]["predicates"],
+                      "truth_in_pool": primary in docs,
+                      "truth_in_shortlist": primary in [x[0] for x in short],
                       "pool_size": len(docs)})
     return cases, records
 
@@ -64,7 +63,7 @@ def cand(k, records):
     r = records.get(k, {"k_number": k})
     return {"k_number": k, "device_name": r.get("device_name", ""), "applicant": r.get("applicant", ""),
             "decision_date": r.get("decision_date", ""), "product_code": r.get("product_code", ""),
-            "text": parse.subject_input(pages_of(k) or [], [], limit=9000)}
+            "text": parse.candidate_text(pages_of(k) or [], 9000)}
 
 
 def main(replay: bool):
@@ -110,7 +109,8 @@ def main(replay: bool):
         out.append({
             "k_number": s["k_number"], "device_name": tidy(s["device_name"]), "applicant": s["applicant"],
             "decision_date": s["decision_date"], "product_code": s["product_code"],
-            "accepted": c["truth"], "accepted_records": s["truth_records"],
+            "accepted": c["truth"], "all_listed": c["all_listed"],
+            "accepted_records": [r for r in s["truth_records"] if r.get("k_number") == c["truth"][0]],
             "pool_size": c["pool_size"], "truth_in_pool": c["truth_in_pool"],
             "truth_in_shortlist": c["truth_in_shortlist"],
             "shortlist": [{"k_number": k2, "score": sc, "same_sponsor": ss} for k2, sc, ss in c["shortlist"]],

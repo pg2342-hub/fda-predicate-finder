@@ -31,7 +31,7 @@ RANK_SCHEMA = {
 
 ROWS = ["Intended use and indications", "Target condition or finding", "Input data",
         "How it works (algorithm and technology)", "Output and how the user sees it",
-        "Intended user and setting", "Performance testing"]
+        "Intended user and setting"]
 
 CELL = {"type": "object", "additionalProperties": False, "required": ["text", "quote"],
         "properties": {"text": {"type": "string"}, "quote": {"type": "string"}}}
@@ -51,7 +51,7 @@ def rank_prompt(subject_text: str, cands: list[dict]) -> str:
     blocks = [f"=== {c['k_number']} | {c['device_name']} | {c['applicant']} | cleared {c['decision_date']} | "
               f"product code {c['product_code']}\n{c['text'][:2500]}" for c in cands]
     return (
-        "NEW DEVICE (from its 510(k) summary, with predicate details removed)\n"
+        "NEW DEVICE (indications for use and device description from its 510(k) summary)\n"
         f"{subject_text}\n\n"
         "CANDIDATE PREDICATES (earlier clearances under the same regulation, pre-ranked by text similarity; "
         "excerpts of each 510(k) summary)\n" + "\n\n".join(blocks) +
