@@ -1,0 +1,179 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>510(k) predicate finder</title>
+<meta name="description" content="__DESC__">
+<style>
+/* Shared demo layout, copied from the approved pilots. Keep it; add page-specific rules below it. */
+
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:38em}
+/* verdict: the same 25 cases under the same gate, one square per case */
+.verdict{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h2{all:unset;font:300 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink)}
+.vrow,.arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em 5.5em;align-items:center;gap:20px;padding:22px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b,.awho b{display:block;font:300 20px/1.2 var(--serif)}
+.vwho span,.awho span{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px}
+.cell{display:block;aspect-ratio:1;border-radius:4px;border:1.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s}
+.cell.pass{background:var(--green)}
+.cell.fail{background:var(--paper);border-color:var(--ink)}
+.cell.crit{background:var(--ink)}
+.cell:hover,.cell:focus-visible,.cell.lit{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.vscore b{font:300 44px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+/* page body: content and a side column */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0}
+.point{font-size:17px;max-width:40em;margin:0}
+.point b{font-weight:500}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0 0 16px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button span{font-weight:400;opacity:.8}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.n{font-family:var(--mono);font-size:13px}
+.tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.tx{max-width:340px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
+.v{white-space:nowrap;font-weight:500}
+.v.ok{color:var(--green)}
+.v.bad{white-space:normal;color:var(--ink)}
+.v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+.why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
+#cases tr.lit td{background:var(--green-wash)}
+#cases tr{scroll-margin-top:24px}
+.abl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.arow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
+.arow+.arow{border-top:1px solid var(--rule-soft)}
+.ascore{font:400 15px/1 var(--sans);color:var(--ink-2)}
+.ascore b{font:300 30px/1 var(--serif);color:var(--ink)}
+.ascore span{display:block;font-size:13px;margin-top:4px}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule div{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;background:#f7f7f5}
+.rule div:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule h3{margin:0 0 6px;font:300 22px/1.2 var(--serif)}
+.rule p{margin:0 0 10px;font-size:15px;opacity:.85}
+.rule ul{margin:0;font-size:15px}
+.rule div:last-child li::marker{color:rgb(244 242 236/.6)}
+.sev{font:500 12px/1 var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--rule)}
+.sev-critical{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sev-low{color:var(--ink-2)}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px;order:2}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+ .arow{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}
+ .arow .strip{grid-column:1/-1;grid-row:2}
+ .ascore{grid-column:2;grid-row:1}
+ .rule{grid-template-columns:1fr}
+}
+@media (max-width:640px){.vrow,.arow{padding:18px}.vhead{padding:16px 18px}.strip{gap:3px}.tx{max-width:none}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+
+
+.vrow{grid-template-columns:minmax(0,15em) minmax(0,1fr) 9em}
+.strip{grid-template-columns:repeat(20,minmax(0,1fr))}
+.funnel text{font-family:var(--sans);font-size:13px;fill:var(--ink-2)}
+.funnel .big{font-family:var(--serif);font-weight:300;font-size:26px;fill:var(--ink)}
+.ws{display:grid;grid-template-columns:15em minmax(0,1fr);gap:0;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--paper)}
+.dl{border-right:1px solid var(--rule);background:#f7f7f5;max-height:860px;overflow:auto}
+.dl button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:11px 14px;border:0;border-bottom:1px solid var(--rule-soft);background:transparent;cursor:pointer;font:400 14px/1.35 var(--sans);color:var(--ink)}
+.dl button[aria-selected=true]{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.dl button i{flex:none;width:12px;height:12px;border-radius:3px;margin-top:4px;border:1.5px solid var(--ink)}
+.dl button i.pass{background:var(--green);border-color:var(--green)}
+.dl button i.near{background:repeating-linear-gradient(45deg,var(--green) 0 2px,transparent 2px 5px);border-color:var(--green)}
+.dl button i.crit{background:var(--ink)}
+.dl small{display:block;color:var(--ink-2);font:400 12px/1.3 var(--mono);margin-top:2px}
+.dv{padding:22px 26px;min-width:0}
+.dv h3{margin:0;font:300 26px/1.2 var(--serif)}
+.meta{color:var(--ink-2);font-size:14px;margin:6px 0 16px}
+.acc{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:#f7f7f5;font-size:14px;margin-bottom:18px}
+.rk{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.rk li{border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.rk li.hit{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.rk .top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.rk .top b{font-weight:500}
+.rk p{margin:6px 0 0;font-size:14px}
+.q{font-size:13px;color:var(--ink-2);margin-top:6px}
+.q a{color:var(--ink-2)}
+.okk{color:var(--green);font:500 12px/1 var(--mono)}
+.bad{color:var(--ink);font:500 12px/1 var(--mono)}
+.badge{font:500 12px/1 var(--mono);padding:4px 8px;border-radius:999px;background:var(--green-wash);color:var(--green)}
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+table.cmp th,table.cmp td{border-top:1px solid var(--rule-soft);padding:9px 8px;vertical-align:top;text-align:left}
+table.cmp th{font-weight:500;width:12em}
+table.cmp td .q{font-size:12px}
+.m{font:400 12px/1 var(--mono);white-space:nowrap}
+.diff{font-size:14px}
+@media (max-width:800px){.ws{grid-template-columns:1fr}.dl{max-height:260px;border-right:0;border-bottom:1px solid var(--rule)}table.cmp th{width:auto}}
+</style></head><body><main>
+<div class="head">
+<h1>510(k) predicate finder</h1>
+<p class="lead">Give it a new device's indications and description. It searches earlier FDA clearances under the same regulation, ranks the five most likely predicates, and drafts the substantial-equivalence comparison table with every cell quoted from a public 510(k) summary.</p>
+</div>
+<section class="verdict" aria-labelledby="verdict-h">
+ <div class="vhead"><h2 id="verdict-h">20 devices cleared in 2026, checked against the predicate FDA accepted</h2><p>A hit means the device's own 510(k) summary names that device as its predicate</p></div>
+ __ROWS__
+ <div class="legend"><span><i class="pass"></i>Accepted predicate found</span><span><i class="fail"></i>Missed</span><span><i class="crit"></i>Out of reach: not in the candidate pool</span><span>Each square is one device. Select one to open it below.</span></div>
+</section>
+<div class="layout"><div class="content">
+ <h2 id="why">Why start with the predicate</h2>
+ <p class="point">Every 510(k) argues that a new device is substantially equivalent to one already cleared, so the predicate choice shapes the whole filing. Finding it means reading dozens of earlier summaries. This build does the reading, and a regulatory lead decides.</p>
+ <h2 id="funnel">Where the accepted predicate drops out</h2>
+ __FUNNEL__
+ <p class="note">__FUNNELNOTE__</p>
+ <h2 id="devices">Every device</h2>
+ <div class="ws"><div class="dl" role="tablist" aria-label="Devices" id="dl"></div><div class="dv" id="dv" role="tabpanel"></div></div>
+</div>
+<aside class="side" aria-label="About this build">
+ <nav aria-label="On this page"><a href="#why">Why start with the predicate</a><a href="#funnel">Where it drops out</a><a href="#devices">Every device</a></nav>
+ <div><h3>Data</h3><p>All public. Device records from the openFDA 510(k) API; text from the 510(k) summary PDFs on accessdata.fda.gov. The 20 test devices are the first 2026 clearances (up to four per product code) whose summary names a predicate. The model sees each device's summary with its predicate section, K-numbers and predicate names removed. Nothing is synthetic.</p></div>
+ <div><h3>How it is checked</h3><p>Code finds every quote on a page of the source PDF. __QUOTES__</p></div>
+ <div><h3>Run it yourself</h3><p>Python 3.12. Replays the recorded Claude run with no API key.</p><pre>pip install -r requirements.txt
+python scripts/run.py --replay</pre></div>
+ <div><a class="pill" href="https://github.com/pg2342-hub/fda-predicate-finder">Code on GitHub</a></div>
+</aside></div>
+</main>
+<script>
+const D=__DATA__;
+const pdf=k=>`https://www.accessdata.fda.gov/cdrh_docs/pdf${k.slice(1,3)}/${k}.pdf`;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st=d=>d.hit1?'pass':d.hit5?'near':!d.truth_in_pool?'crit':'fail';
+const dl=document.getElementById('dl'),dv=document.getElementById('dv');
+function q(quote,k,page,ok){if(!quote)return '';const link=k&&page?` <a href="${pdf(k)}#page=${page}">p. ${page}</a>`:'';return `<div class="q">"${esc(quote)}"${link} ${ok?'<span class="okk">quote found</span>':'<span class="bad">quote not found</span>'}</div>`}
+function show(i){
+ const d=D[i];[...dl.children].forEach((b,j)=>b.setAttribute('aria-selected',String(i===j)));
+ const acc=d.accepted_records.map(r=>`<a href="${pdf(r.k_number)}">${r.k_number}</a> ${esc(r.device_name||'')} (${esc(r.applicant||'')})`).join('; ');
+ const status=d.hit1?'Top pick is the accepted predicate':d.hit5?'Accepted predicate is in the top 5':!d.truth_in_pool?'Accepted predicate is outside the candidate pool':!d.truth_in_shortlist?'Search step missed the accepted predicate':'Claude ranked it below 5th';
+ let h=`<h3>${esc(d.device_name)}</h3><div class="meta"><a href="${pdf(d.k_number)}">${d.k_number}</a> · ${esc(d.applicant)} · product code ${d.product_code} · cleared ${d.decision_date} · ${d.pool_size} earlier clearances searched</div>`;
+ h+=`<div class="acc"><b>${status}.</b> Accepted predicate, from this device's own summary: ${acc}</div><ol class="rk">`;
+ d.ranked.forEach((r,j)=>{h+=`<li class="${r.is_accepted?'hit':''}"><div class="top"><span class="n">${j+1}</span><b>${esc(r.device_name)}</b><span class="n"><a href="${pdf(r.k_number)}">${r.k_number}</a></span><span class="meta" style="margin:0">${esc(r.applicant)}</span>${r.is_accepted?'<span class="badge">accepted predicate</span>':''}</div><p>${esc(r.why)}</p><div class="q">Intended use: ${r.same_intended_use} · Technology: ${r.same_technology}</div>${q(r.quote,r.k_number,r.page,r.quote_ok)}</li>`});
+ h+='</ol>';
+ if(d.table&&d.table.rows){const tk=d.ranked[0]&&d.ranked[0].k_number;h+=`<h4 style="margin:0 0 8px;font:500 15px var(--sans)">Comparison table drafted against the top pick (${tk})</h4><div class="scroll"><table class="cmp"><thead><tr><th>Row</th><th>New device</th><th>Predicate</th><th>Match</th></tr></thead><tbody>`;
+  d.table.rows.forEach(r=>{h+=`<tr><th>${esc(r.row)}</th><td>${esc(r.new_device.text)}${q(r.new_device.quote,'',0,r.new_device.quote_ok)}</td><td>${esc(r.predicate.text)}${q(r.predicate.quote,tk,r.predicate.page,r.predicate.quote_ok)}</td><td class="m">${r.match}</td></tr>`});
+  h+='</tbody></table></div>';
+  if(d.table.differences&&d.table.differences.length){h+='<h4 style="margin:18px 0 6px;font:500 15px var(--sans)">Differences for the reviewer</h4><ul class="diff">'+d.table.differences.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>'}}
+ dv.innerHTML=h;
+}
+D.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<i class="${st(d)}"></i><span>${esc(d.device_name)}<small>${d.k_number} · ${d.product_code}</small></span>`;b.onclick=()=>show(i);dl.appendChild(b)});
+document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',e=>{e.preventDefault();show(+c.dataset.i);document.getElementById('devices').scrollIntoView({behavior:'smooth'})}));
+show(0);
+</script></body></html>
