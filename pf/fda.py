@@ -67,8 +67,11 @@ def pdf_url(k: str) -> str:
 def pdf_pages(k: str) -> list[str] | None:
     """Text of each page of the public 510(k) summary, cached as JSON. None if FDA has no PDF."""
     cache = DATA / "summaries" / f"{k}.json"
-    if cache.exists():
-        return json.loads(cache.read_text())
+    if cache.exists() and cache.stat().st_size:
+        try:
+            return json.loads(cache.read_text())
+        except json.JSONDecodeError:
+            pass
     try:
         raw = _get(pdf_url(k))
     except urllib.error.HTTPError:
@@ -83,6 +86,8 @@ def pdf_pages(k: str) -> list[str] | None:
         pages = []
     pages = [re.sub(r"[ \t]+", " ", p).encode("utf-8", "ignore").decode("utf-8") for p in pages]
     cache.parent.mkdir(parents=True, exist_ok=True)
-    cache.write_text(json.dumps(pages, ensure_ascii=False))
+    tmp = cache.with_suffix(".tmp")
+    tmp.write_text(json.dumps(pages, ensure_ascii=False))
+    tmp.replace(cache)
     time.sleep(0.25)
     return pages
