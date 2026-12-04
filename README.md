@@ -1,6 +1,6 @@
 # 510(k) predicate finder
 
-Give it a new medical device's indications and description. It searches every earlier FDA clearance under the same regulation, ranks the five most likely predicates, and drafts the substantial-equivalence comparison table, with every cell backed by a quote from a public 510(k) summary.
+Give it a new medical device's indications and description. It searches up to 700 earlier FDA clearances under the same regulation, ranks the five most likely predicates, and drafts the substantial-equivalence comparison table, with every cell backed by a quote from a public 510(k) summary.
 
 **Demo:** https://pranavgudise.dev/fda-predicate-finder/
 
