@@ -25,7 +25,7 @@ def drop_page_talk(s: str) -> str:
     """The model sees excerpts without page numbers and sometimes guesses one in its prose. Code locates
     every quote's real page, so those guesses are dropped from the display."""
     s = PAGE_TALK.sub("", s)
-    keep = [x for x in re.split(r"(?<=[.!?])\s+", s) if not re.search(r"\bpages?\b|\bexcerpt\b", x, re.I)]
+    keep = [x for x in re.split(r"(?<=[.!?])\s+", s) if not re.search(r"\bpages?\b", x, re.I)]
     return " ".join(keep).strip()
 
 

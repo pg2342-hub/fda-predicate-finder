@@ -1,6 +1,6 @@
 # 510(k) predicate finder
 
-Give it a new medical device's indications and description. It searches up to 700 earlier FDA clearances under the same regulation, ranks the five most likely predicates, and drafts the substantial-equivalence comparison table, with every cell backed by a quote from a public 510(k) summary.
+Give it a new medical device's indications and description. It searches up to 700 earlier FDA clearances under the same regulation, ranks the five most likely predicates, and drafts the substantial-equivalence comparison table, quoting a public 510(k) summary for every cell it fills.
 
 **Demo:** https://pranavgudise.dev/fda-predicate-finder/
 
@@ -15,9 +15,9 @@ Tested on 20 software and device-software clearances from 2026 (radiology, denta
 | Claude ranks 5 | 13 of 20 |
 | Claude's top pick | 9 of 20 |
 
-Every time the search step kept the accepted predicate, Claude put it in its top five (13 of 13), so the search step is where the misses happen. Code found 94 of 100 ranking quotes and 212 of 214 table quotes word for word in the source. The recorded run cost $1.63 (claude-opus-5-5, Message Batches, cached system prompt).
+Every time the search step kept the accepted predicate, Claude put it in its top five (13 of 13), so every top-five miss happened in the search step. Code found 94 of 100 ranking quotes and 212 of 214 table quotes word for word in the source. The recorded run cost $1.63 (claude-opus-5-5, Message Batches, cached system prompt).
 
-The model never sees the answer. Its input is the new device's indications from FDA Form 3881 and the first device description section of its summary, each cut at the first line that compares it with another device, with every K-number and the predicates' distinctive name and maker words removed. `tests/test_no_leak.py` checks this on all 20 real inputs. An earlier run that let comparison-table text through scored higher; it was discarded.
+The model's input never contains the predicate's K-number, name or maker, except where the new device belongs to the same sponsor's product family. It is the new device's indications from FDA Form 3881 and the first device description section of its summary, each cut at the first line that compares it with another device, with every K-number and the predicates' distinctive name and maker words removed. `tests/test_no_leak.py` checks this on all 20 real inputs. Two earlier runs that let comparison text through scored higher; both were discarded.
 
 ## How it works
 

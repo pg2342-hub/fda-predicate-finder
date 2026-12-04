@@ -9,7 +9,7 @@
   "table_quotes": 214,
   "rank_quotes_ok": 94,
   "rank_quotes": 100,
-  "reasons_citing_comparison": 2,
+  "reasons_citing_comparison": 3,
   "cost_usd": 1.63,
   "model": "claude-opus-5-5"
  },
@@ -135,7 +135,7 @@
     },
     {
      "k_number": "K242838",
-     "why": "QuickRad is a web-based PACS for storage, transmission, processing and visualization, with optional FDA-cleared third-party AI integration and AI output displayed alongside the original images.",
+     "why": "QuickRad is a web-based PACS for storage, transmission, processing and visualization, with optional FDA-cleared third-party AI integration and AI output displayed alongside the original images. The excerpt cuts off before its full indications, including any mammography language.",
      "same_intended_use": "partly",
      "same_technology": "yes",
      "quote": "QuickRad offers optional integration with FDA-cleared third-party AI models, allowing radiologists to review AI-generated results directly within the platform.",
@@ -161,7 +161,7 @@
     },
     {
      "k_number": "K232641",
-     "why": "NeoRad PACS's indications cover the same modality list (DR, CR, CT, MR, US, RF, mammography) and carry similar mammography lossy-compression restrictions.",
+     "why": "NeoRad PACS's indications cover the same modality list (DR, CR, CT, MR, US, RF, mammography) and carry similar mammography lossy-compression restrictions. The excerpt does not describe any AI integration.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "Lossy compressed mammographic images and digitized film screen images must not be reviewed for primary image interpretation on the NeoRad PACS.",
@@ -928,7 +928,7 @@
    "ranked": [
     {
      "k_number": "K211312",
-     "why": "This is the sponsor's own earlier viewer, and its indications use nearly the same first sentence as View's. It is internet-based display and measurement software that includes digital mammography.",
+     "why": "This is the sponsor's own earlier viewer, and its indications use nearly the same first sentence as View's. It is internet-based display and measurement software that includes digital mammography. Its excerpt does not mention machine-learning hanging protocols or AI-findings workflows, which are key features of View.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "Universal Viewer is a software application that displays medical image data and associated clinical reports to aid in diagnosis for healthcare professionals.",
@@ -980,7 +980,7 @@
     },
     {
      "k_number": "K212984",
-     "why": "This is a web-based viewer that handles DICOM Structured Reports and carries mammography interpretation limitations similar to View's.",
+     "why": "This is a web-based viewer that handles DICOM Structured Reports and carries mammography interpretation limitations similar to View's. Its excerpt describes no analysis or AI-findings tools.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "Mammographic images with lossy, compression and digitized film screen images must not be reviewed for primary image interpretations.",
@@ -1202,7 +1202,7 @@
    "ranked": [
     {
      "k_number": "K222470",
-     "why": "This is the sponsor's own earlier version (3Dicom MD, Singular Health). Its indications are nearly word-for-word the same as the new device's, including the mammography and mobile-device exclusions. It also shares 2D MPR, 3D rendering, measurements and markups.",
+     "why": "This is the sponsor's own earlier version (3Dicom MD, Singular Health). Its indications are nearly word-for-word the same as the new device's, including the mammography and mobile-device exclusions. It also shares 2D MPR, 3D rendering, measurements and markups. The excerpt does not describe a cloud/web-hosted architecture or DICOM structured reports, so those are differences to address.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "3Dicom MD software is intended for use as a diagnostic and analysis tool for diagnostic images for hospitals, imaging centers, radiologists, reading practices, and any user who requires and is granted access to the patient’s image, demographic and report information.",
@@ -1241,7 +1241,7 @@
     },
     {
      "k_number": "K233226",
-     "why": "It is a web-based, server-based multi-modality DICOM viewer with annotation, measurement, MPR and 3D visualization, and it can access cloud storage. That is technologically very close to the new device.",
+     "why": "It is a web-based, server-based multi-modality DICOM viewer with annotation, measurement, MPR and 3D visualization, and it can access cloud storage. That is technologically very close to the new device. Its indications-for-use text is not in the excerpt, so intended-use equivalence cannot be confirmed.",
      "same_intended_use": "partly",
      "same_technology": "yes",
      "quote": "FlexView Diagnostic can connect and access the medical images across different sources in a health system: such as an existing PACS, cloud storage or local server-based storage.",
@@ -1774,7 +1774,7 @@
     },
     {
      "k_number": "K241620",
-     "why": "A chest radiograph CADe that detects several categories of suspicious ROIs, including pleural and mediastinum/hila, and marks them with boxes.",
+     "why": "A chest radiograph CADe that detects several categories of suspicious ROIs, including pleural and mediastinum/hila, and marks them with boxes. Its categories are finding-based rather than anatomical, and the excerpt does not state the reading mode or the patient population.",
      "same_intended_use": "partly",
      "same_technology": "yes",
      "quote": "ChestView US is a radiological Computer-Assisted Detection (CADe) software device intended to analyze frontal and lateral chest radiographs for suspicious regions of interest (ROIs): Nodule, Consolidation, Pleural Space Abnormality and Mediastinum/Hila Abnormality.",
@@ -2035,7 +2035,7 @@
     },
     {
      "k_number": "K211257",
-     "why": "This is the earlier EFAI PACS, and its indications are nearly identical to K232100: store, transfer, display and quantitative measurement of DICOM data, with mammography excluded.",
+     "why": "This is the earlier EFAI PACS, and its indications are nearly identical to K232100: store, transfer, display and quantitative measurement of DICOM data, with mammography excluded. It is a strong alternative, but its excerpt does not mention the worklist or the not-for-mobile limit.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "The EFAI PACS Picture Archiving and Communication System displays, processes, stores, and transfers medical data from original equipment manufacturers (OEMs) that support the DICOM standard, with the exception of mammography.",
@@ -2048,7 +2048,7 @@
     },
     {
      "k_number": "K241694",
-     "why": "ZeTTA PACS is a PACS that receives, stores, retrieves and displays images from DICOM modalities and has a multi-worklist. Its description also says it does not support mobile devices and gives no diagnostic decision-making, which matches limits in the new device.",
+     "why": "ZeTTA PACS is a PACS that receives, stores, retrieves and displays images from DICOM modalities and has a multi-worklist. Its description also says it does not support mobile devices and gives no diagnostic decision-making, which matches limits in the new device. The excerpt does not mention a mammography exclusion.",
      "same_intended_use": "yes",
      "same_technology": "yes",
      "quote": "ZeTTA PACS is intended for use in hospitals and diagnostic centers as a PACS to receive, store, retrieve, and display medical images from DICOM-compliant modalities, including CT, MRI, ultrasound, and radiographic devices.",
@@ -2074,7 +2074,7 @@
     },
     {
      "k_number": "K242838",
-     "why": "QuickRad is a web-based PACS that receives, manages, processes and displays DICOM images from many modalities, with measurement tools.",
+     "why": "QuickRad is a web-based PACS that receives, manages, processes and displays DICOM images from many modalities, with measurement tools. Its indications text is cut off in the excerpt, and it adds reporting and AI integration not described for the new device.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "It allows seamless receipt, management, and processing of DICOM images from various modalities, including CT, MRI, ultrasound, X-ray, and more.",
@@ -2565,7 +2565,7 @@
    "ranked": [
     {
      "k_number": "K240411",
-     "why": "uAI Portal covers CTA vessel analysis of the head/neck, aorta and lower extremities, which is close to the new device's head/neck and body CTA scope. Its display formats (VR, MIP, MPR, CPR) overlap the new device's views.",
+     "why": "uAI Portal covers CTA vessel analysis of the head/neck, aorta and lower extremities, which is close to the new device's head/neck and body CTA scope. Its display formats (VR, MIP, MPR, CPR) overlap the new device's views. The excerpt does not mention MRA, so the new device's MRA support is not covered.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "The Head and Neck Vessel Analysis is intended to provide a tool for viewing, manipulating, and evaluating imaging datasets acquired with head and neck CTA.",
@@ -2591,7 +2591,7 @@
     },
     {
      "k_number": "K221463",
-     "why": "ElucidVivo provides CT arterial vessel visualization and measurement, including curved MPR, cross sections, semi-automatic lumen boundaries, lumen diameters and vessel length along the centerline.",
+     "why": "ElucidVivo provides CT arterial vessel visualization and measurement, including curved MPR, cross sections, semi-automatic lumen boundaries, lumen diameters and vessel length along the centerline. Its intended use centers on stratifying atherosclerosis patients, and the excerpt does not mention MRA.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "The package provides tools for the measurement and visualization (color coded maps) of arterial vessels.",
@@ -2604,7 +2604,7 @@
     },
     {
      "k_number": "K243350",
-     "why": "Rapid Neuro3D does head/neck CTA bone removal and vessel segmentation, with MIP, VR and CPR outputs and support for treatment planning. This matches part of the new device's head/neck functions.",
+     "why": "Rapid Neuro3D does head/neck CTA bone removal and vessel segmentation, with MIP, VR and CPR outputs and support for treatment planning. This matches part of the new device's head/neck functions. It lacks body CTA, MRA and interactive measurement tools in the excerpt.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "The module removes bone, tissue, and venous vessels, providing a 3D and 2D visualization of the neurovasculature supplying arterial blood to the brain.",
@@ -2835,7 +2835,7 @@
    "ranked": [
     {
      "k_number": "K232305",
-     "why": "This is the sponsor's own most recent earlier clearance of AI-Rad Companion Brain MR. Its indications state the same automated segmentation and quantitative analysis of brain structures and white matter hyperintensities, word for word. It also describes the same T1 MPRAGE morphometry plus T1/FLAIR WMH quantification.",
+     "why": "This is the sponsor's own most recent earlier clearance of AI-Rad Companion Brain MR. Its indications state the same automated segmentation and quantitative analysis of brain structures and white matter hyperintensities, word for word. It also describes the same T1 MPRAGE morphometry plus T1/FLAIR WMH quantification. The excerpt does not mention the follow-up (longitudinal) features that the new device adds.",
      "same_intended_use": "yes",
      "same_technology": "yes",
      "quote": "Automated segmentation and quantitative analysis of individual brain structures and \nwhite matter hyperintensities",
@@ -2848,7 +2848,7 @@
     },
     {
      "k_number": "K213706",
-     "why": "This is the sponsor's earlier VA40 clearance of the same device. It added WMH segmentation to brain morphometry, and its indications are essentially identical.",
+     "why": "This is the sponsor's earlier VA40 clearance of the same device. It added WMH segmentation to brain morphometry, and its indications are essentially identical. It is older than K232305, and the excerpt does not show follow-up analysis.",
      "same_intended_use": "yes",
      "same_technology": "yes",
      "quote": "In AI-Rad Companion Brain MR VA40, the \nquantification and visual assessment extends to white matter hyperintensities on the basis of T1 \nMPRAGE and T2 weighted FLAIR datasets.",
@@ -3109,7 +3109,7 @@
    "ranked": [
     {
      "k_number": "K203786",
-     "why": "This is the sponsor's own earlier MAC 7 clearance, with the same device name and the same indications bullets on acquisition, interpretation, clinical setting and physician over-read.",
+     "why": "This is the sponsor's own earlier MAC 7 clearance, with the same device name and the same indications bullets on acquisition, interpretation, clinical setting and physician over-read. The excerpt describes only 3, 6 or 12 lead capture, not 15 lead. The excerpt does not show the 'birth through 21 years' pediatric bullet; it says only 'adult or pediatric populations'.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "The MAC 7 Resting ECG Analysis System is a non-invasive prescription device. (Page 2 of 4)",
@@ -3122,7 +3122,7 @@
     },
     {
      "k_number": "K221321",
-     "why": "This is the same sponsor's MAC 5 platform. Its indications are word-for-word the same as the new device's, including the pediatric 'birth through 21 years' bullet, and its device description matches. Lead capture is 3, 6 or 12, not 15.",
+     "why": "This is the same sponsor's MAC 5 platform. Its indications are word-for-word the same as the new device's, including the pediatric 'birth through 21 years' bullet, and its device description matches. Its excerpt also contains MAC 7 indications text in a comparison table. Lead capture is 3, 6 or 12, not 15.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "The device is indicated for use on adult and pediatric (birth through 21 years of age) populations (Page 2 of 10)",
@@ -3148,7 +3148,7 @@
     },
     {
      "k_number": "K110266",
-     "why": "The MAC 3500 is a same-sponsor resting ECG analysis system for adult and pediatric patients that delivers 15 lead ECGs with interpretive analysis. Its indications are written in older wording; they do not include the over-read bullets or an age range.",
+     "why": "The MAC 3500 is a same-sponsor resting ECG analysis system for adult and pediatric patients that delivers 15 lead ECGs with interpretive analysis. Its indications are written in older wording; they do not include the over-read bullets or an age range. The excerpt does not mention WiFi or network connectivity.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "systems deliver 3, 6, 12, or 15 lead ECG's, including interpretive analysis. (page not shown in excerpt)",
@@ -3161,7 +3161,7 @@
     },
     {
      "k_number": "K142105",
-     "why": "The ELI 380 indications bullets match the new device's almost word for word. However, the text gives no pediatric age range, and the device comes from a different manufacturer.",
+     "why": "The ELI 380 indications bullets match the new device's almost word for word. However, the text gives no pediatric age range, and the device comes from a different manufacturer. The excerpt does not state lead counts or network features beyond describing a resting interpretive electrocardiograph.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "The device is indicated for use on adult and pediatric populations. (Page 1 of ____)",
@@ -3378,7 +3378,7 @@
    "ranked": [
     {
      "k_number": "K221314",
-     "why": "Its technology is partly the same: it is also triage and notification software with a preview image, but it describes a Windows server 2012, three-module architecture rather than the new device's linux cloud server.",
+     "why": "The only candidate whose indication covers head CTA, the contrast-enhanced head imaging the new device analyzes; the excerpt is cut off before the target finding, so whether it covers brain aneurysm cannot be confirmed. Its technology is partly the same: it is also triage and notification software with a preview image, but it describes a Windows server 2012, three-module architecture rather than the new device's linux cloud server.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "head CTA images in adults or",
@@ -3391,7 +3391,7 @@
     },
     {
      "k_number": "K221240",
-     "why": "Its technology is also the older Windows-based three-module architecture.",
+     "why": "It covers the same anatomy (head CT), but it is indicated for non-enhanced images while the new device uses contrast-enhanced images, and the excerpt is cut off before the target finding. Its technology is also the older Windows-based three-module architecture.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "non-enhanced head CT images",
@@ -3664,7 +3664,7 @@
     },
     {
      "k_number": "K120550",
-     "why": "This is a later CARTO 3 version (V3.0) with the same mapping and CT/MRI merge functions as K112007, plus an X-ray (fluoro) background display under maps and catheters. That added real-time image backdrop is conceptually close to NorthStar's display of real-time images.",
+     "why": "This is a later CARTO 3 version (V3.0) with the same mapping and CT/MRI merge functions as K112007, plus an X-ray (fluoro) background display under maps and catheters. That added real-time image backdrop is conceptually close to NorthStar's display of real-time images. The MRI merge sentence in this excerpt is OCR-garbled, so the quote shows the fluoro feature instead.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "A fluoro background capability enables visualization of X-ray",
@@ -3921,7 +3921,7 @@
    "ranked": [
     {
      "k_number": "K243933",
-     "why": "This is the closest match on intended use. Like the new device, the indications cover preoperative planning and intraoperative display, ML-generated preliminary segmentations of normal anatomy, final decisions resting with the clinician, and ML restricted to adults 22 and over.",
+     "why": "This is the closest match on intended use. Like the new device, the indications cover preoperative planning and intraoperative display, ML-generated preliminary segmentations of normal anatomy, final decisions resting with the clinician, and ML restricted to adults 22 and over. Technology only partly matches: the excerpt says Company personnel generate the 3D images, whereas the new device's user loads DICOM and uses segmentation tools locally.",
      "same_intended_use": "yes",
      "same_technology": "partly",
      "quote": "It is also intended as software for preoperative surgical planning, and as software for the intraoperative display of the aforementioned multi-dimensional digital images.",
@@ -4469,7 +4469,7 @@
    "ranked": [
     {
      "k_number": "K182344",
-     "why": "This is the closest match on intended use. It is a software-only analyzer that takes uploaded ECG data through an API from adults over 18, measures heart rate, RR interval and QRS, interfaces with ECG management systems, and is advisory and not the sole means of diagnosis.",
+     "why": "This is the closest match on intended use. It is a software-only analyzer that takes uploaded ECG data through an API from adults over 18, measures heart rate, RR interval and QRS, interfaces with ECG management systems, and is advisory and not the sole means of diagnosis. However, it is limited to single-lead ECG and focuses on arrhythmia, and its excerpt does not mention QT/QTc measurement.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "RhythmAnalytics can also be electronically interfaced, and perform analysis with data transferred from other computer based ECG systems, such as an ECG management system.",
@@ -4482,7 +4482,7 @@
     },
     {
      "k_number": "K131045",
-     "why": "This is software that analyzes ECG data from other devices, including resting ECG devices. It interfaces with ECG management systems and explicitly provides interval measurement and heart rate measurement for clinician review.",
+     "why": "This is software that analyzes ECG data from other devices, including resting ECG devices. It interfaces with ECG management systems and explicitly provides interval measurement and heart rate measurement for clinician review. Its stated purpose is arrhythmia assessment, and the excerpt does not mention QT/QTc, adult-only use, or ML.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "The software provides EGG signal processing and analysis on a beat by beat basis, QRS and Ventricular Ectopic Beat detection, QRS feature extraction, interval measurement, heart rate measurement, and rhythm analysis for the captured data.",
@@ -4495,7 +4495,7 @@
     },
     {
      "k_number": "K210822",
-     "why": "This is cloud, API-based deep-learning software for adults that measures QRS, heart rate and RR intervals on ECG from third-party recorders and ECG management systems, with results confirmed by a professional.",
+     "why": "This is cloud, API-based deep-learning software for adults that measures QRS, heart rate and RR intervals on ECG from third-party recorders and ECG management systems, with results confirmed by a professional. However, it uses two-lead ambulatory data for arrhythmia assessment, and the excerpt does not mention QT/QTc.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "DeepRhythmAI algorithm detects cardiac beats/arrythmias and intervals including:",
@@ -4508,7 +4508,7 @@
     },
     {
      "k_number": "K180432",
-     "why": "This is a software package for measuring and interpreting 12-lead resting ECG in hospitals and healthcare facilities, and it is not the sole means of diagnosis. That matches the new device's 12-lead input and professional setting.",
+     "why": "This is a software package for measuring and interpreting 12-lead resting ECG in hospitals and healthcare facilities, and it is not the sole means of diagnosis. That matches the new device's 12-lead input and professional setting. However, it also performs diagnostic interpretation, for example of myocardial infarction, and the excerpt does not mention QT/QTc or API upload.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "The AI-ECG Platform is designed to assist physicians in measuring and interpreting 12-lead resting ECG, and the interpretation by the analysis program may then be confirmed, edited, or deleted by the physician.",
@@ -4521,7 +4521,7 @@
     },
     {
      "k_number": "K253141",
-     "why": "This is the most recent DeepRhythmAI clearance. It is cloud ML (CNN/transformer) software reached through an API that analyzes single- or two-lead adult ECG from third-party recorders and ECG management systems. No candidate is a prior SafeBeat Rx version.",
+     "why": "This is the most recent DeepRhythmAI clearance. It is cloud ML (CNN/transformer) software reached through an API that analyzes single- or two-lead adult ECG from third-party recorders and ECG management systems. This is similar in technology, but its use is arrhythmia assessment, and the excerpt does not mention interval or QT/QTc output. No candidate is a prior SafeBeat Rx version.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "DeepRhythmAI is a cloud-based software utilizing CNN and transformer models for automated analysis of ECG data.",
@@ -5044,7 +5044,7 @@
     },
     {
      "k_number": "K230249",
-     "why": "It loads CT/MR DICOM data and shows 3D representations for surgical planning on a monitor or an HMD, which matches LAIA XR's technology.",
+     "why": "It loads CT/MR DICOM data and shows 3D representations for surgical planning on a monitor or an HMD, which matches LAIA XR's technology. The excerpt does not include its indications statement, so how closely the intended use matches cannot be confirmed from this text.",
      "same_intended_use": "partly",
      "same_technology": "yes",
      "quote": "Ikshana is a stand-alone modular software platform to be used by clinicians for the visualization of medical images in 3D to allow for surgical planning activities.",
@@ -5289,7 +5289,7 @@
    "ranked": [
     {
      "k_number": "K151787",
-     "why": "Same sponsor's earlier Holter system. Its four listed indications match the new device word for word, and it shares the acquire/analyze/display/edit/report scope and advisory-only language.",
+     "why": "Same sponsor's earlier Holter system. Its four listed indications match the new device word for word, and it shares the acquire/analyze/display/edit/report scope and advisory-only language. The excerpt covers ambulatory ECG only and includes a recorder; it does not mention ABP.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "The analysis results are offered to doctors on an advisory basis only.",
@@ -5328,7 +5328,7 @@
     },
     {
      "k_number": "K162023",
-     "why": "Holter analysis software with nearly identical scope and indications to K132437, used in hospital or clinic environments.",
+     "why": "Holter analysis software with nearly identical scope and indications to K132437, used in hospital or clinic environments. The excerpt does not mention ABP.",
      "same_intended_use": "partly",
      "same_technology": "partly",
      "quote": "The CardioDay V2.5 Holter Analysis Software is designed for the acquisition, analysis, edit, review, report, and storage of ambulatory and multi-parameter ECG data.",
