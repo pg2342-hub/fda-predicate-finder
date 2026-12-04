@@ -1,12 +1,9 @@
 """Claude calls, recorded for replay.
 
-All three jobs (ideas, variants, repairs) share one system prompt: the role, the brand guide and
-the original page. It is cached, so each later call pays for it at the cache-read rate.
-Variant and repair calls are independent of each other, so each round goes out as one Message
-Batch (half price). ClaudeLLM records every call to runs/claude/calls.json; ReplayLLM serves those
-recordings so CI and the demo rebuild with no API key and no spend.
+Rank and table calls share one cached system prompt and go out as Message Batches (half price).
+ClaudeLLM records every call to runs/claude/calls.json; ReplayLLM serves the recordings so CI and the
+demo rebuild with no API key and no spend.
 """
-
 from __future__ import annotations
 
 import hashlib
@@ -15,65 +12,11 @@ import os
 import time
 from pathlib import Path
 
-from .checks import control_html, load_brand
+from .agent import SYSTEM
 
-MODEL = os.environ.get("LVA_MODEL", "claude-opus-5-5")
+MODEL = os.environ.get("PF_MODEL", "claude-opus-5-5")
 PRICE_IN, PRICE_OUT, PRICE_CACHE_READ, PRICE_CACHE_WRITE = 4.0 / 1e6, 20.0 / 1e6, 0.4 / 1e6, 5.0 / 1e6
 RUNS = Path(__file__).resolve().parents[1] / "runs" / "claude"
-
-
-def system_prompt() -> str:
-    brand = load_brand()
-    return (
-        "You are the conversion agent for a website. You propose A/B test ideas for its landing page "
-        "and build each one as a complete variant of the page. A person on the customer's team approves "
-        "every variant before it goes live.\n\n"
-        "Build rules for every variant:\n"
-        "- Return one complete, self-contained HTML document. Inline all CSS. No external fonts, scripts, "
-        "stylesheets or images; the only image file available is hero.svg, next to the page.\n"
-        "- Change what the idea needs and leave the rest of the page working as it was.\n"
-        "- Follow the brand guide exactly, including the approved facts: do not invent numbers, "
-        "customers, reviews or quotes.\n\n"
-        "BRAND GUIDE (JSON)\n" + json.dumps(brand, indent=1) + "\n\n"
-        "ORIGINAL PAGE (control.html)\n" + control_html()
-    )
-
-
-IDEAS_SCHEMA = {
-    "type": "object", "additionalProperties": False, "required": ["ideas"],
-    "properties": {"ideas": {"type": "array", "items": {
-        "type": "object", "additionalProperties": False,
-        "required": ["id", "title", "hypothesis", "change"],
-        "properties": {"id": {"type": "string"}, "title": {"type": "string"},
-                       "hypothesis": {"type": "string"}, "change": {"type": "string"}}}}},
-}
-PAGE_SCHEMA = {
-    "type": "object", "additionalProperties": False, "required": ["html", "summary"],
-    "properties": {"html": {"type": "string"}, "summary": {"type": "string"}},
-}
-
-
-def ideas_prompt(n: int) -> str:
-    return (f"Propose {n} different A/B test ideas for this page, aimed at the goal in the brand guide. "
-            "Cover different parts of the page and different kinds of change (copy, layout, social proof, "
-            "pricing presentation, mobile experience). For each give a short id (V1, V2, ...), a title, the "
-            "hypothesis, and exactly what changes on the page.")
-
-
-def variant_prompt(idea: dict) -> str:
-    return "Build the variant for this test idea.\n\n" + json.dumps(idea, indent=1) + \
-        "\n\nReturn the full HTML in html, and one or two sentences in summary on what you changed."
-
-
-def repair_prompt(idea: dict, html: str, findings: list[dict]) -> str:
-    lines = "\n".join(f"- [{f['check']}] {f['where']}: {f['detail']}" for f in findings)
-    return (
-        "A variant you built failed the pre-launch checks. Fix every problem below and keep the test idea "
-        "intact. Change only what the fixes need.\n\n"
-        "Test idea:\n" + json.dumps(idea, indent=1) + "\n\nFailed checks:\n" + lines +
-        "\n\nCurrent variant HTML:\n" + html +
-        "\n\nReturn the full fixed HTML in html, and one sentence in summary on what you fixed."
-    )
 
 
 def key(kind: str, payload: str) -> str:
@@ -92,7 +35,7 @@ class ClaudeLLM:
         import anthropic
 
         self.client = anthropic.Anthropic()
-        self.system = [{"type": "text", "text": system_prompt(), "cache_control": {"type": "ephemeral"}}]
+        self.system = [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}]
         self.calls: dict = {}
 
     def _params(self, schema: dict, payload: str) -> dict:

@@ -81,7 +81,7 @@ def pdf_pages(k: str) -> list[str] | None:
         pages = [(p.extract_text() or "") for p in PdfReader(io.BytesIO(raw)).pages]
     except Exception:
         pages = []
-    pages = [re.sub(r"[ \t]+", " ", p) for p in pages]
+    pages = [re.sub(r"[ \t]+", " ", p).encode("utf-8", "ignore").decode("utf-8") for p in pages]
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(pages, ensure_ascii=False))
     time.sleep(0.25)
